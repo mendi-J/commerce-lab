@@ -1,3 +1,4 @@
+import "server-only";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { badRequest, notFound, unprocessable, validationError } from "@/lib/errors";
@@ -359,4 +360,24 @@ export async function skipOnboardingStep(actor: Actor, step: number, meta: Meta)
   await advance(actor.id, step, { skipped: def.key });
   auditAsync({ actor, action: "onboarding.step_skipped", entityType: "User", entityId: actor.id, metadata: { step, key: def.key }, ...meta });
   return getOnboarding(actor.id);
+}
+
+/** The account's phone number (checkout and address forms pre-fill it). */
+export async function getUserPhone(userId: string): Promise<string | null> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { phone: true } });
+  return user?.phone ?? null;
+}
+
+/** Active (not revoked, not expired) sessions for the security page, newest activity first. */
+export function listActiveSessions(userId: string) {
+  return prisma.session.findMany({
+    where: { userId, revokedAt: null, expiresAt: { gt: new Date() } },
+    orderBy: { lastSeenAt: "desc" },
+    select: { id: true, userAgent: true, ipAddress: true, createdAt: true, lastSeenAt: true, expiresAt: true, rememberMe: true },
+  });
+}
+
+/** Account status and stored notification preferences for the preferences page. */
+export function getPreferencesState(userId: string) {
+  return prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { status: true, profile: { select: { notificationPrefs: true } } } });
 }

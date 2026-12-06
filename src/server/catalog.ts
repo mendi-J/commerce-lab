@@ -1,3 +1,5 @@
+import "server-only";
+import { runInBackground } from "@/lib/background";
 import type { Prisma, ProductStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
@@ -152,7 +154,7 @@ export async function getProductBySlug(slug: string, opts: { includeInactive?: b
 }
 
 export function recordProductView(productId: string) {
-  prisma.product.update({ where: { id: productId }, data: { viewCount: { increment: 1 } } }).catch(() => {});
+  runInBackground(prisma.product.update({ where: { id: productId }, data: { viewCount: { increment: 1 } } }));
 }
 
 export async function listCategories(opts: { includeInactive?: boolean } = {}) {

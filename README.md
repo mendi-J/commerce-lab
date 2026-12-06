@@ -206,6 +206,8 @@ All settings are environment variables; see [`.env.example`](.env.example).
 | `SEED_ON_START` | | `false` | Docker only: seed on container start |
 | `RATE_LIMIT_DISABLED` | | `false` | Turn off rate limiting (load testing only) |
 | `PAYMENT_SIM_FAST` | | `false` | Shorten simulated gateway delays |
+| `APP_ENV` | | `production`/`development` from `NODE_ENV` | Environment label reported by `/api/health` (`staging`, `production`, `preview`) |
+| `GIT_COMMIT_SHA` | | | Build-time only: the commit `/api/health` reports |
 
 Admins change business settings at runtime, under **Admin › Settings**:
 
@@ -218,7 +220,14 @@ Admins change business settings at runtime, under **Admin › Settings**:
 
 ## Deployment
 
-The app is a standard Next.js server (`output: "standalone"`) backed by PostgreSQL.
+The app is a standard Next.js server (`output: "standalone"`) backed by PostgreSQL. It runs on Cloudflare Workers or on any Node.js host, from the same code.
+
+**Cloudflare Workers** (primary target): built with the OpenNext adapter and connected to Neon PostgreSQL through Hyperdrive. Setup, environments, secrets, the CI/CD pipeline and rollback are in [docs/cloudflare-deployment.md](docs/cloudflare-deployment.md). To run the Workers build locally against the Docker database:
+
+```bash
+cp .dev.vars.example .dev.vars   # then set SESSION_SECRET
+npm run cf:preview               # builds, then serves on http://localhost:8787 in workerd
+```
 
 **Docker image** (any container host, such as Fly.io, Render, Railway, ECS or Cloud Run):
 
@@ -240,7 +249,7 @@ The entrypoint runs `prisma migrate deploy`, then the idempotent seed (if `SEED_
 2. Use `npm run build` as the build command.
 3. Run `npm run db:deploy && npm run db:seed` once against the production database.
 
-Behind a proxy, make sure the proxy sets `x-forwarded-for` and `x-forwarded-proto`. Rate limits and audit logs use the client IP from `x-forwarded-for`.
+Rate limits and audit logs use the client IP from `cf-connecting-ip` on Cloudflare. Elsewhere they use `x-forwarded-for`, so behind a proxy make sure it sets `x-forwarded-for` and `x-forwarded-proto`.
 
 **Scheduled reconciliation.** Payments are also reconciled whenever someone views them and from the admin Transactions page. For unattended deployments, call **Reconcile all** (`POST /api/v1/admin/payments/reconcile`) on a schedule.
 

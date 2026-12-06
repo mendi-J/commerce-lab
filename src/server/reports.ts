@@ -1,4 +1,5 @@
-import PDFDocument from "pdfkit";
+import "server-only";
+import { PDFDocument } from "./pdf";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { validationError } from "@/lib/errors";

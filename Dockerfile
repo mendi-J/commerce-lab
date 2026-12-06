@@ -14,12 +14,15 @@ RUN npm ci
 # ---- build ----
 FROM base AS build
 ENV NEXT_TELEMETRY_DISABLED=1
+# Reported by /api/health; pass with --build-arg GIT_COMMIT_SHA=$(git rev-parse HEAD).
+ARG GIT_COMMIT_SHA=""
+ENV GIT_COMMIT_SHA=$GIT_COMMIT_SHA
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npx prisma generate \
  && npm run build \
  && npx esbuild prisma/seed.ts --bundle --platform=node --target=node22 --format=cjs \
-      --external:@prisma/client --outfile=dist/seed.cjs
+      --conditions=react-server --external:@prisma/client --outfile=dist/seed.cjs
 
 # ---- runtime ----
 FROM base AS runner

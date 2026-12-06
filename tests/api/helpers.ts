@@ -20,7 +20,10 @@ export class Client {
   }
 
   async raw(method: string, path: string, init: { body?: BodyInit; headers?: Record<string, string> } = {}) {
-    const headers: Record<string, string> = { "x-forwarded-for": this.ip, ...init.headers };
+    // Synthetic per-client IP so IP-based rate limits stay isolated between tests. The app trusts
+    // cf-connecting-ip first (set by Cloudflare's edge in production, passed through by the local
+    // Workers preview) and x-forwarded-for elsewhere, so both carry the same value.
+    const headers: Record<string, string> = { "cf-connecting-ip": this.ip, "x-forwarded-for": this.ip, ...init.headers };
     if (this.origin) headers.origin = this.origin;
     if (this.cookies.size) headers.cookie = this.cookieHeader;
     const res = await fetch(BASE + path, { method, headers, body: init.body, redirect: "manual" });

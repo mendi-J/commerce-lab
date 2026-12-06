@@ -1,3 +1,5 @@
+import "server-only";
+import { runInBackground } from "@/lib/background";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import type { RoleName } from "@prisma/client";
@@ -63,7 +65,7 @@ export async function userFromToken(token: string | undefined | null): Promise<C
   const u = session.user;
   if (u.status === "DEACTIVATED" || u.status === "SUSPENDED") return null;
   if (Date.now() - session.lastSeenAt.getTime() > 5 * 60_000) {
-    prisma.session.update({ where: { id: session.id }, data: { lastSeenAt: new Date() } }).catch(() => {});
+    runInBackground(prisma.session.update({ where: { id: session.id }, data: { lastSeenAt: new Date() } }));
   }
   return {
     id: u.id,

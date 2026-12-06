@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * OpenAPI 3.1 description of the CommerceLab REST API (v1). The same document drives /api/openapi.json and
  * the human-readable /api-docs page. Web, Android and iOS clients share this API.

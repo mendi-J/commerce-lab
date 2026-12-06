@@ -1,4 +1,5 @@
-import PDFDocument from "pdfkit";
+import "server-only";
+import { PDFDocument } from "./pdf";
 import type { getOrder } from "./orders";
 import { ORDER_STATUS_LABELS } from "./orders";
 

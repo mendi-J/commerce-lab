@@ -1,4 +1,6 @@
+import "server-only";
 import type { AuditResult } from "@prisma/client";
+import { runInBackground } from "./background";
 import { prisma, type Tx } from "./db";
 
 export type AuditActor = { id: string; role: string } | null;
@@ -29,7 +31,7 @@ export async function audit(input: AuditInput, tx: Tx = prisma) {
   });
 }
 
-/** Fire-and-forget variant for non-transactional paths. */
+/** Fire-and-forget variant for non-transactional paths; kept alive past the response by `after()`. */
 export function auditAsync(input: AuditInput) {
-  audit(input).catch(() => {});
+  runInBackground(audit(input));
 }

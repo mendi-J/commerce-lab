@@ -11,6 +11,10 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Cloudflare Workers build output and generated binding types:
+    ".open-next/**",
+    ".wrangler/**",
+    "cloudflare-env.d.ts",
     "out/**",
     "build/**",
     "next-env.d.ts",

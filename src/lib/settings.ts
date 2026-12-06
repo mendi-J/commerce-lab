@@ -1,3 +1,4 @@
+import "server-only";
 import { prisma } from "./db";
 
 export type DeliveryOption = { label: string; fee: number; minDays: number; maxDays: number; enabled: boolean };

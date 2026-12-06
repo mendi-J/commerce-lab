@@ -2,6 +2,8 @@
 // Money is stored as whole Naira (Int). All computed amounts are rounded to the nearest Naira.
 
 generator client {
+  // Driver adapters are GA in Prisma 6.19: the Cloudflare Workers build passes @prisma/adapter-pg
+  // (through Hyperdrive) to this same client, see src/lib/db.ts. No preview flag is needed.
   provider      = "prisma-client-js"
   binaryTargets = ["native", "linux-musl-openssl-3.0.x", "rhel-openssl-3.0.x"]
 }

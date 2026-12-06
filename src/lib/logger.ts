@@ -1,4 +1,6 @@
+import "server-only";
 import type { LogLevel } from "@prisma/client";
+import { runInBackground } from "./background";
 import { prisma } from "./db";
 
 type LogInput = {
@@ -22,8 +24,8 @@ export function log(input: LogInput) {
     fn(JSON.stringify(line));
   }
   if (input.level === "DEBUG") return;
-  prisma.appLog
-    .create({
+  runInBackground(
+    prisma.appLog.create({
       data: {
         level: input.level,
         source: input.source,
@@ -36,6 +38,6 @@ export function log(input: LogInput) {
         userId: input.userId ?? undefined,
         context: (input.context ?? {}) as object,
       },
-    })
-    .catch(() => {});
+    }),
+  );
 }

@@ -1,0 +1,113 @@
+# Pull-request verification: lint, types, unit tests, then the full API and end-to-end suites
+# against the app running in the Cloudflare Workers runtime (local workerd via OpenNext preview),
+# connected to PostgreSQL 16 through a simulated Hyperdrive binding.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+  DATABASE_URL: postgresql://commercelab:commercelab@localhost:5432/commercelab?schema=public
+  # The Workers preview reaches the same database through its HYPERDRIVE binding.
+  CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://commercelab:commercelab@localhost:5432/commercelab
+  PREVIEW_URL: http://localhost:8787
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: commercelab
+          POSTGRES_PASSWORD: commercelab
+          POSTGRES_DB: commercelab
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U commercelab"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Apply migrations to a fresh database
+        run: npx prisma migrate deploy
+
+      - name: Check the schema matches the migrations
+        run: npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+
+      - name: Seed the test database
+        run: npm run db:seed
+
+      - name: Build for Cloudflare Workers (OpenNext)
+        run: npm run cf:build
+        env:
+          GIT_COMMIT_SHA: ${{ github.sha }}
+
+      - name: Start the Workers preview
+        run: |
+          printf 'SESSION_SECRET="%s"\n' "$(openssl rand -hex 32)" > .dev.vars
+          nohup npx opennextjs-cloudflare preview > preview.log 2>&1 &
+          for _ in $(seq 1 60); do
+            if curl -fsS "$PREVIEW_URL/api/health" > /dev/null; then echo "preview is up"; exit 0; fi
+            sleep 2
+          done
+          echo "preview did not start"; cat preview.log; exit 1
+
+      - name: Smoke checks against the Workers preview
+        run: node scripts/smoke.mjs "$PREVIEW_URL" "${{ github.sha }}"
+
+      - name: API tests against the Workers preview
+        run: npm run test:api
+        env:
+          TEST_BASE_URL: ${{ env.PREVIEW_URL }}
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests against the Workers preview
+        run: npm run test:e2e
+        env:
+          E2E_BASE_URL: ${{ env.PREVIEW_URL }}
+
+      - name: Preview log
+        if: always()
+        run: tail -n 300 preview.log || true
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            test-results/
+            playwright-report/
+            preview.log
+          retention-days: 14

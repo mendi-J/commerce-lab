@@ -9,3 +9,7 @@ test-results
 !.env.example
 *.log
 tsconfig.tsbuildinfo
+# Cloudflare Workers build output and local Worker secrets
+.open-next
+.wrangler
+.dev.vars*

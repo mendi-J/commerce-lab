@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react";
 import { requireCustomer } from "@/lib/auth/guards";
-import { prisma } from "@/lib/db";
 import { formatDateTime, formatNaira, titleCase } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { Card, CardHeader, EmptyState, PageHeader, Table, Td, Th } from "@/components/ui/misc";
@@ -10,7 +9,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { WalletFunding } from "@/components/checkout/wallet-funding";
 import { METHOD_LABELS, type Payment } from "@/components/checkout/types";
-import { getWallet, listPayments, publicPayment, reconcilePayment } from "@/server/payments";
+import { findOpenWalletFunding, getWallet, listPayments, publicPayment, reconcilePayment } from "@/server/payments";
 import { toClient } from "@/server/customer-views";
 
 export const metadata: Metadata = { title: "Wallet" };
@@ -25,7 +24,7 @@ export default async function WalletPage({ searchParams }: PageProps<"/account/w
   const page = Math.max(1, Number(sp.page) || 1);
 
   // Resume an unfinished top-up (e.g. a bank transfer awaiting confirmation).
-  const open = await prisma.payment.findFirst({ where: { userId: user.id, purpose: "WALLET_FUNDING", status: { in: ["PENDING", "PROCESSING"] } }, orderBy: { createdAt: "desc" } });
+  const open = await findOpenWalletFunding(user.id);
   const pending = open ? await reconcilePayment(open) : null;
   const [wallet, fundings] = await Promise.all([
     getWallet(user.id, { category: category || undefined, page, pageSize: PAGE_SIZE }),

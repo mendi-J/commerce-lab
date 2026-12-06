@@ -1,3 +1,4 @@
+import "server-only";
 import type { InventoryMovementType, Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma, type Tx } from "@/lib/db";
@@ -212,4 +213,9 @@ export async function listMovements(opts: { productId?: string; type?: Inventory
     prisma.inventoryMovement.count({ where }),
   ]);
   return { items, total, page: opts.page, pageSize: opts.pageSize };
+}
+
+/** Header details for the movements page when it is filtered to one product. */
+export function getProductStockHeader(productId: string) {
+  return prisma.product.findUnique({ where: { id: productId }, select: { id: true, name: true, sku: true, inventory: true } });
 }

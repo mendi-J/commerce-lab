@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { InventoryMovementType } from "@prisma/client";
 import { requireStaff } from "@/lib/auth/guards";
-import { prisma } from "@/lib/db";
 import { formatDateTime, titleCase } from "@/lib/format";
-import { listMovements } from "@/server/inventory";
+import { getProductStockHeader, listMovements } from "@/server/inventory";
 import { Badge, PageHeader, Table, Td, Th, type Tone } from "@/components/ui/misc";
 import { Pagination } from "@/components/ui/pagination";
 import { FilterBar, FilterSelect } from "@/components/admin/filter-bar";
@@ -29,7 +28,7 @@ export default async function MovementsPage({ searchParams }: PageProps<"/admin/
   const type = (Object.keys(TYPES) as InventoryMovementType[]).find((t) => t === params.type);
   const [data, product] = await Promise.all([
     listMovements({ productId: params.productId || undefined, type, page: Math.max(1, Number(params.page) || 1), pageSize: 30 }),
-    params.productId ? prisma.product.findUnique({ where: { id: params.productId }, select: { id: true, name: true, sku: true, inventory: true } }) : null,
+    params.productId ? getProductStockHeader(params.productId) : null,
   ]);
   return (
     <>

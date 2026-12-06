@@ -1,0 +1,3 @@
+# Copy to .dev.vars (git-ignored) for the local Workers preview (`npm run cf:preview`).
+# Secrets for deployed Workers are set with `npx wrangler secret put SESSION_SECRET --env <staging|production>`.
+SESSION_SECRET="replace-with-a-long-random-string-of-32-plus-characters"

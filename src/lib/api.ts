@@ -1,3 +1,4 @@
+import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import { Prisma, type RoleName } from "@prisma/client";
 import { ZodError } from "zod";
@@ -35,7 +36,16 @@ type PrivateOptions = BaseOptions & { auth: "required"; roles?: RoleName[]; perm
 
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
+/**
+ * The caller's IP address, used for rate limiting and audit records.
+ *
+ * Behind Cloudflare, `cf-connecting-ip` is set by Cloudflare's edge and cannot be supplied by the
+ * client, so it always wins. `x-forwarded-for` / `x-real-ip` are only trusted when that header is
+ * absent: local development, the Docker image behind its own proxy, and the local Workers preview.
+ */
 export function clientIp(req: NextRequest): string | null {
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
   const fwd = req.headers.get("x-forwarded-for");
   return fwd?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || null;
 }

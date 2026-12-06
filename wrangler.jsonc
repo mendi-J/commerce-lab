@@ -1,0 +1,82 @@
+{
+  // CommerceLab on Cloudflare Workers (OpenNext). Three configurations share this file:
+  //   top level        local Workers preview (`npm run cf:preview`), never deployed
+  //   env.staging      Worker `commercelab-staging` on staging.commercelab.appsentral.co
+  //   env.production   Worker `commercelab` on commercelab.appsentral.co
+  // Secrets (SESSION_SECRET) are never stored here: `wrangler secret put --env <env>` for deployed
+  // Workers, `.dev.vars` (git-ignored, see .dev.vars.example) for the local preview.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "commercelab-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": { "enabled": true },
+  "limits": { "cpu_ms": 30000 },
+  // pdfkit -> fontkit -> unicode-properties reads its Unicode data with
+  // readFileSync(new URL("./data.trie", import.meta.url)), which resolves to /bundle/data.trie on
+  // Workers. `npm run cf:build` copies that file next to the Worker and these settings upload it
+  // as a data module, so the read succeeds without any runtime filesystem.
+  "find_additional_modules": true,
+  "rules": [{ "type": "Data", "globs": ["data.trie"], "fallthrough": false }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Local preview talks to the local Docker PostgreSQL through a simulated Hyperdrive binding.
+  // CI overrides the connection with CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgresql://commercelab:commercelab@localhost:5544/commercelab"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "preview",
+    "APP_URL": "http://localhost:8787",
+    "SESSION_TTL_HOURS": "12",
+    "SESSION_REMEMBER_TTL_HOURS": "720",
+    "DEV_MAILBOX_ENABLED": "true",
+    "TEST_LAB_ENABLED": "true",
+    "ENABLE_DEMO_ACCOUNTS": "true"
+  },
+
+  "env": {
+    "staging": {
+      "name": "commercelab-staging",
+      "routes": [{ "pattern": "staging.commercelab.appsentral.co", "custom_domain": true }],
+      "placement": { "mode": "smart" },
+      // Cache-disabled Hyperdrive config for the staging Neon database (created in a later step).
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_STAGING_HYPERDRIVE_ID" }],
+      // Staging is for QA behind Cloudflare Access: verification emails readable at /dev/mailbox,
+      // demo accounts seeded, Test Lab failure simulation available.
+      "vars": {
+        "APP_ENV": "staging",
+        "APP_URL": "https://staging.commercelab.appsentral.co",
+        "SESSION_TTL_HOURS": "12",
+        "SESSION_REMEMBER_TTL_HOURS": "720",
+        "DEV_MAILBOX_ENABLED": "true",
+        "TEST_LAB_ENABLED": "true",
+        "ENABLE_DEMO_ACCOUNTS": "true"
+      }
+    },
+    "production": {
+      "name": "commercelab",
+      "routes": [{ "pattern": "commercelab.appsentral.co", "custom_domain": true }],
+      "placement": { "mode": "smart" },
+      // Cache-disabled Hyperdrive config for the production Neon database (created in a later step).
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_PRODUCTION_HYPERDRIVE_ID" }],
+      "vars": {
+        "APP_ENV": "production",
+        "APP_URL": "https://commercelab.appsentral.co",
+        "SESSION_TTL_HOURS": "12",
+        "SESSION_REMEMBER_TTL_HOURS": "720",
+        // RELEASE GATE: the three values below are undecided. They stay "false" (the safe default)
+        // until the production release decision; see docs/cloudflare-deployment.md.
+        "DEV_MAILBOX_ENABLED": "false",
+        "TEST_LAB_ENABLED": "false",
+        "ENABLE_DEMO_ACCOUNTS": "false"
+      }
+    }
+  }
+}

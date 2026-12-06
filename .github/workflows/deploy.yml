@@ -1,0 +1,178 @@
+# Deploys main to Cloudflare Workers: staging automatically, production after manual approval.
+#
+# One build is made and shipped to both environments. Each environment runs its database
+# migrations (direct Neon connection, never through Hyperdrive) before its Worker is deployed,
+# then smoke-tests the live URL. If production smoke tests fail, the Worker is rolled back to the
+# version that was live before this run. Migrations must be backward-compatible (expand, then
+# contract), because a Worker rollback does not roll back the database.
+#
+# Required per GitHub environment (`staging`, `production`; production with required reviewers):
+#   secrets  CLOUDFLARE_API_TOKEN   token scoped to this account's Workers, Hyperdrive and the zone's routes
+#            CLOUDFLARE_ACCOUNT_ID
+#            DIRECT_DATABASE_URL    direct (non-Hyperdrive) Neon URL with sslmode=require, for migrations
+#            CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET   staging only: Access service token for smoke tests
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - name: Build for Cloudflare Workers (OpenNext)
+        run: npm run cf:build
+        env:
+          GIT_COMMIT_SHA: ${{ github.sha }}
+      - name: Keep the build for both deployments
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-next-build
+          path: .open-next/
+          include-hidden-files: true
+          retention-days: 30
+
+  staging:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: staging
+      url: https://staging.commercelab.appsentral.co
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: open-next-build
+          path: .open-next/
+
+      - name: Record the version live before this deploy
+        id: before
+        run: |
+          # The version carrying the most traffic in the current deployment (empty on the first deploy).
+          id=$(npx wrangler deployments status --env staging --json 2>/dev/null | node scripts/current-version.mjs)
+          echo "version_id=$id" >> "$GITHUB_OUTPUT"
+          echo "Previous staging version: ${id:-none (first deploy)}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run staging migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+
+      - name: Deploy the staging Worker
+        run: npx opennextjs-cloudflare deploy --env staging
+
+      - name: Smoke tests (health, commit, pages, read-only API)
+        run: node scripts/smoke.mjs https://staging.commercelab.appsentral.co "${{ github.sha }}"
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+
+      - name: Record the deployed version
+        if: always()
+        run: |
+          npx wrangler deployments list --env staging --json > staging-deployments.json 2>/dev/null || true
+          echo "Commit: ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Roll back with: npx wrangler rollback ${{ steps.before.outputs.version_id }} --env staging" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staging-deployments
+          path: staging-deployments.json
+          retention-days: 90
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The `production` environment requires reviewer approval, so nothing below (migrations
+    # included) runs until someone approves this job.
+    environment:
+      name: production
+      url: https://commercelab.appsentral.co
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: open-next-build
+          path: .open-next/
+
+      - name: Record the version live before this deploy
+        id: before
+        run: |
+          # The version carrying the most traffic in the current deployment (empty on the first deploy).
+          id=$(npx wrangler deployments status --env production --json 2>/dev/null | node scripts/current-version.mjs)
+          echo "version_id=$id" >> "$GITHUB_OUTPUT"
+          echo "Previous production version: ${id:-none (first deploy)}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run production migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+
+      - name: Deploy the production Worker
+        id: deploy
+        run: npx opennextjs-cloudflare deploy --env production
+
+      - name: Smoke tests (health, commit, pages, read-only API)
+        id: smoke
+        run: node scripts/smoke.mjs https://commercelab.appsentral.co "${{ github.sha }}"
+
+      - name: Roll back to the previous version if smoke tests fail
+        if: failure() && steps.deploy.outcome == 'success' && steps.before.outputs.version_id != ''
+        run: |
+          npx wrangler rollback "${{ steps.before.outputs.version_id }}" --env production -y \
+            --message "Automatic rollback: smoke tests failed for ${{ github.sha }}"
+          echo "Rolled back production to ${{ steps.before.outputs.version_id }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record the deployed version
+        if: always()
+        run: |
+          npx wrangler deployments list --env production --json > production-deployments.json 2>/dev/null || true
+          echo "Commit: ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Roll back with: npx wrangler rollback ${{ steps.before.outputs.version_id }} --env production" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-deployments
+          path: production-deployments.json
+          retention-days: 365

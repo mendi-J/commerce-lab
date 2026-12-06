@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Inbox, Mail, MessageSquareText } from "lucide-react";
-import { prisma } from "@/lib/db";
+import { listDevMessages } from "@/server/dev-mailbox";
 import { env } from "@/lib/env";
 import { formatDateTime, timeAgo } from "@/lib/format";
 import { Badge, Card, EmptyState, PageHeader } from "@/components/ui/misc";
@@ -36,14 +36,7 @@ export default async function DevMailboxPage({ searchParams }: PageProps<"/dev/m
   const to = typeof sp.to === "string" ? sp.to.trim().toLowerCase() : "";
   const kind = sp.kind === "sms" ? "sms" : sp.kind === "email" ? "email" : "";
   const page = Math.max(1, Number(typeof sp.page === "string" ? sp.page : 1) || 1);
-  const where = {
-    ...(to ? { to: { contains: to, mode: "insensitive" as const } } : {}),
-    ...(kind === "sms" ? { template: { startsWith: "sms." } } : kind === "email" ? { NOT: { template: { startsWith: "sms." } } } : {}),
-  };
-  const [items, total] = await Promise.all([
-    prisma.emailMessage.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE }),
-    prisma.emailMessage.count({ where }),
-  ]);
+  const { items, total } = await listDevMessages({ to: to || undefined, kind, page, pageSize: PAGE_SIZE });
 
   return (
     <div className="mx-auto max-w-4xl">
