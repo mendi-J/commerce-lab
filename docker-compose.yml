@@ -1,0 +1,40 @@
+# Local development: `docker compose up -d db` then `npm run dev`.
+# Full stack (app + db): `docker compose up --build`.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: commercelab-db
+    environment:
+      POSTGRES_USER: commercelab
+      POSTGRES_PASSWORD: commercelab
+      POSTGRES_DB: commercelab
+    ports:
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - commercelab-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U commercelab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: commercelab-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://commercelab:commercelab@db:5432/commercelab?schema=public
+      APP_URL: http://localhost:3300
+      SESSION_SECRET: change-me-local-docker-secret-at-least-32-chars
+      NODE_ENV: production
+      ENABLE_DEMO_ACCOUNTS: "true"
+      DEV_MAILBOX_ENABLED: "true"
+      TEST_LAB_ENABLED: "true"
+      SEED_ON_START: "true"
+    ports:
+      - "127.0.0.1:3300:3000"
+
+volumes:
+  commercelab-db:

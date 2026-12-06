@@ -1,0 +1,927 @@
+// CommerceLab data model.
+// Money is stored as whole Naira (Int). All computed amounts are rounded to the nearest Naira.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────────── Identity ─────────────────────────────
+
+enum RoleName {
+  CUSTOMER
+  ADMIN
+  SUPPORT
+}
+
+enum UserStatus {
+  ACTIVE
+  DEACTIVATION_REQUESTED
+  DEACTIVATED
+  SUSPENDED
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        RoleName @unique
+  description String
+  permissions String[]
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id               String     @id @default(cuid())
+  email            String     @unique
+  passwordHash     String
+  firstName        String
+  lastName         String
+  phone            String?
+  roleId           String
+  role             Role       @relation(fields: [roleId], references: [id])
+  status           UserStatus @default(ACTIVE)
+  emailVerifiedAt  DateTime?
+  phoneVerifiedAt  DateTime?
+  termsAcceptedAt  DateTime?
+  lastLoginAt      DateTime?
+  failedLoginCount Int        @default(0)
+  lockedUntil      DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  profile         UserProfile?
+  sessions        Session[]
+  authTokens      AuthToken[]
+  addresses       Address[]
+  cart            Cart?
+  orders          Order[]
+  payments        Payment[]
+  wallet          Wallet?
+  refunds         Refund[]             @relation("RefundCustomer")
+  reviewedRefunds Refund[]             @relation("RefundReviewer")
+  reviews         Review[]
+  reviewReports   ReviewReport[]
+  tickets         SupportTicket[]      @relation("TicketCustomer")
+  assignedTickets SupportTicket[]      @relation("TicketAgent")
+  supportMessages SupportMessage[]
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+  discountUsages  DiscountUsage[]
+  inventoryMoves  InventoryMovement[]
+  orderHistory    OrderStatusHistory[]
+  refundEvents    RefundEvent[]
+  scenarioRuns    TestScenarioRun[]
+
+  @@index([roleId])
+  @@index([createdAt])
+}
+
+model UserProfile {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  avatarUrl             String?
+  dateOfBirth           DateTime?
+  gender                String?
+  bio                   String?
+  shoppingPreferences   Json      @default("{}")
+  preferredCategoryIds  String[]  @default([])
+  notificationPrefs     Json      @default("{}")
+  onboardingStep        Int       @default(1)
+  onboardingSkipped     String[]  @default([])
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model Session {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  rememberMe Boolean   @default(false)
+  userAgent  String?
+  ipAddress  String?
+  expiresAt  DateTime
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+enum AuthTokenType {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+  PHONE_VERIFY
+  EMAIL_CHANGE
+}
+
+model AuthToken {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      AuthTokenType
+  tokenHash String        @unique
+  attempts  Int           @default(0)
+  meta      Json          @default("{}")
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime      @default(now())
+
+  @@index([userId, type])
+}
+
+/// Development email simulation: outgoing emails are stored here instead of being sent.
+model EmailMessage {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  body      String
+  template  String
+  createdAt DateTime @default(now())
+
+  @@index([to, createdAt])
+}
+
+enum AddressType {
+  HOME
+  WORK
+  OTHER
+}
+
+model Address {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipientName String
+  phone         String
+  street        String
+  city          String
+  state         String
+  country       String      @default("Nigeria")
+  postalCode    String?
+  addressType   AddressType @default(HOME)
+  isDefault     Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+// ───────────────────────────── Catalogue ─────────────────────────────
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  imageUrl    String?
+  isActive    Boolean    @default(true)
+  sortOrder   Int        @default(0)
+  products    Product[]
+  discounts   Discount[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+enum ProductStatus {
+  ACTIVE
+  DRAFT
+  INACTIVE
+  ARCHIVED
+}
+
+model Product {
+  id             String        @id @default(cuid())
+  name           String
+  slug           String        @unique
+  sku            String        @unique
+  description    String
+  brand          String
+  categoryId     String
+  category       Category      @relation(fields: [categoryId], references: [id])
+  price          Int
+  discountPrice  Int?
+  /// discountPrice ?? price, kept in sync by the catalogue service for filtering and sorting.
+  effectivePrice Int           @default(0)
+  specifications Json          @default("{}")
+  rating         Float         @default(0)
+  reviewCount    Int           @default(0)
+  status         ProductStatus @default(ACTIVE)
+  isFeatured     Boolean       @default(false)
+  soldCount      Int           @default(0)
+  viewCount      Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  images     ProductImage[]
+  inventory  Inventory?
+  movements  InventoryMovement[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+  reviews    Review[]
+  discounts  Discount[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([brand])
+  @@index([createdAt])
+  @@index([soldCount])
+  @@index([effectivePrice])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+}
+
+model Inventory {
+  id                String   @id @default(cuid())
+  productId         String   @unique
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  /// Physical units on hand.
+  quantity          Int      @default(0)
+  /// Units held by orders awaiting payment. Available = quantity - reserved.
+  reserved          Int      @default(0)
+  lowStockThreshold Int      @default(5)
+  updatedAt         DateTime @updatedAt
+}
+
+enum InventoryMovementType {
+  STOCK_IN
+  STOCK_OUT
+  ADJUSTMENT
+  RESERVATION
+  RELEASE
+  SALE
+  RETURN
+}
+
+model InventoryMovement {
+  id            String                @id @default(cuid())
+  productId     String
+  product       Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+  type          InventoryMovementType
+  /// Signed change to on-hand quantity (reservations change `reserved`, recorded here for history).
+  quantity      Int
+  quantityAfter Int
+  reservedAfter Int
+  reason        String?
+  reference     String?
+  actorId       String?
+  actor         User?                 @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt     DateTime              @default(now())
+
+  @@index([productId, createdAt])
+  @@index([type])
+}
+
+// ───────────────────────────── Cart ─────────────────────────────
+
+model Cart {
+  id           String     @id @default(cuid())
+  userId       String?    @unique
+  user         User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Anonymous visitors' carts are keyed by a random cookie token.
+  guestToken   String?    @unique
+  discountCode String?
+  items        CartItem[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model CartItem {
+  id            String   @id @default(cuid())
+  cartId        String
+  cart          Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId     String
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity      Int
+  savedForLater Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([cartId, productId])
+}
+
+// ───────────────────────────── Promotions ─────────────────────────────
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+enum DiscountScope {
+  ORDER
+  PRODUCT
+  CATEGORY
+}
+
+model Discount {
+  id               String          @id @default(cuid())
+  code             String          @unique
+  description      String
+  type             DiscountType
+  /// Percentage (1-100) or fixed Naira amount.
+  value            Int
+  scope            DiscountScope   @default(ORDER)
+  productId        String?
+  product          Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  categoryId       String?
+  category         Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  minPurchase      Int             @default(0)
+  maxDiscount      Int?
+  usageLimit       Int?
+  perCustomerLimit Int?
+  usedCount        Int             @default(0)
+  startsAt         DateTime        @default(now())
+  expiresAt        DateTime?
+  isActive         Boolean         @default(true)
+  showAsBanner     Boolean         @default(false)
+  bannerText       String?
+  usages           DiscountUsage[]
+  orders           Order[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+}
+
+model DiscountUsage {
+  id         String   @id @default(cuid())
+  discountId String
+  discount   Discount @relation(fields: [discountId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderId    String   @unique
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount     Int
+  createdAt  DateTime @default(now())
+
+  @@index([discountId, userId])
+}
+
+// ───────────────────────────── Orders ─────────────────────────────
+
+enum OrderStatus {
+  AWAITING_PAYMENT
+  PAYMENT_PENDING
+  CONFIRMED
+  PROCESSING
+  READY_FOR_DISPATCH
+  SHIPPED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+  REFUND_REQUESTED
+  REFUNDED
+}
+
+enum OrderPaymentStatus {
+  UNPAID
+  PENDING
+  PAID
+  FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum DeliveryMethod {
+  STANDARD
+  EXPRESS
+  PICKUP
+}
+
+model Order {
+  id                        String             @id @default(cuid())
+  reference                 String             @unique
+  userId                    String
+  user                      User               @relation(fields: [userId], references: [id])
+  status                    OrderStatus        @default(AWAITING_PAYMENT)
+  paymentStatus             OrderPaymentStatus @default(UNPAID)
+  subtotal                  Int
+  discountAmount            Int                @default(0)
+  deliveryFee               Int
+  tax                       Int
+  total                     Int
+  currency                  String             @default("NGN")
+  discountId                String?
+  discount                  Discount?          @relation(fields: [discountId], references: [id], onDelete: SetNull)
+  discountCode              String?
+  deliveryMethod            DeliveryMethod
+  shippingAddress           Json
+  estimatedDelivery         DateTime?
+  courier                   String?
+  trackingNumber            String?
+  idempotencyKey            String?
+  inventoryReserved         Boolean            @default(true)
+  paymentExpiresAt          DateTime?
+  paidAt                    DateTime?
+  cancelledAt               DateTime?
+  cancellationReason        String?
+  cancellationRequestedAt   DateTime?
+  cancellationRequestReason String?
+  deliveredAt               DateTime?
+  customerNote              String?
+  createdAt                 DateTime           @default(now())
+  updatedAt                 DateTime           @updatedAt
+
+  items         OrderItem[]
+  history       OrderStatusHistory[]
+  payments      Payment[]
+  refunds       Refund[]
+  discountUsage DiscountUsage?
+  tickets       SupportTicket[]
+  reviews       Review[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([status])
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+model OrderItem {
+  id               String   @id @default(cuid())
+  orderId          String
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product  @relation(fields: [productId], references: [id])
+  productName      String
+  sku              String
+  imageUrl         String?
+  unitPrice        Int
+  quantity         Int
+  lineTotal        Int
+  refundedQuantity Int      @default(0)
+  refunds          Refund[]
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderStatusHistory {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  actorId   String?
+  actor     User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt DateTime    @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+// ───────────────────────────── Payments ─────────────────────────────
+
+enum PaymentMethod {
+  CARD
+  BANK_TRANSFER
+  USSD
+  WALLET
+}
+
+enum PaymentStatus {
+  INITIATED
+  PENDING
+  PROCESSING
+  SUCCESSFUL
+  FAILED
+  CANCELLED
+  REVERSED
+  REFUNDED
+}
+
+enum PaymentPurpose {
+  ORDER
+  WALLET_FUNDING
+}
+
+/// A payment transaction. One order can have several (failed attempts, retries).
+model Payment {
+  id             String         @id @default(cuid())
+  reference      String         @unique
+  userId         String
+  user           User           @relation(fields: [userId], references: [id])
+  orderId        String?
+  order          Order?         @relation(fields: [orderId], references: [id])
+  purpose        PaymentPurpose @default(ORDER)
+  method         PaymentMethod
+  status         PaymentStatus  @default(INITIATED)
+  amount         Int
+  refundedAmount Int            @default(0)
+  currency       String         @default("NGN")
+  idempotencyKey String         @unique
+  /// Non-sensitive method details: card brand + last4, virtual account, USSD bank, etc.
+  metadata       Json           @default("{}")
+  failureCode    String?
+  failureReason  String?
+  retryOfId      String?
+  retryOf        Payment?       @relation("PaymentRetry", fields: [retryOfId], references: [id])
+  retries        Payment[]      @relation("PaymentRetry")
+  expiresAt      DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  attempts           PaymentAttempt[]
+  refunds            Refund[]
+  walletTransactions WalletTransaction[]
+  tickets            SupportTicket[]
+
+  @@index([userId, createdAt])
+  @@index([orderId])
+  @@index([status])
+  @@index([method])
+  @@index([createdAt])
+}
+
+model PaymentAttempt {
+  id            String        @id @default(cuid())
+  paymentId     String
+  payment       Payment       @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  attemptNumber Int
+  action        String
+  fromStatus    PaymentStatus
+  toStatus      PaymentStatus
+  outcomeCode   String?
+  message       String?
+  /// Sanitised request details. Never contains PAN, CVV or PIN.
+  request       Json          @default("{}")
+  durationMs    Int?
+  createdAt     DateTime      @default(now())
+
+  @@index([paymentId, createdAt])
+}
+
+model Wallet {
+  id           String              @id @default(cuid())
+  userId       String              @unique
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance      Int                 @default(0)
+  currency     String              @default("NGN")
+  isActive     Boolean             @default(true)
+  transactions WalletTransaction[]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+}
+
+enum WalletTxType {
+  CREDIT
+  DEBIT
+}
+
+enum WalletTxCategory {
+  FUNDING
+  PAYMENT
+  REFUND
+  REVERSAL
+  ADJUSTMENT
+}
+
+model WalletTransaction {
+  id            String           @id @default(cuid())
+  walletId      String
+  wallet        Wallet           @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  type          WalletTxType
+  category      WalletTxCategory
+  amount        Int
+  balanceBefore Int
+  balanceAfter  Int
+  reference     String           @unique
+  paymentId     String?
+  payment       Payment?         @relation(fields: [paymentId], references: [id])
+  description   String
+  createdAt     DateTime         @default(now())
+
+  @@index([walletId, createdAt])
+}
+
+// ───────────────────────────── Refunds ─────────────────────────────
+
+enum RefundReason {
+  PRODUCT_DAMAGED
+  WRONG_PRODUCT
+  NOT_RECEIVED
+  DUPLICATE_PAYMENT
+  CUSTOMER_CANCELLATION
+  QUALITY_ISSUE
+  OTHER
+}
+
+enum RefundStatus {
+  REQUESTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Refund {
+  id            String        @id @default(cuid())
+  reference     String        @unique
+  orderId       String
+  order         Order         @relation(fields: [orderId], references: [id])
+  paymentId     String
+  payment       Payment       @relation(fields: [paymentId], references: [id])
+  orderItemId   String?
+  orderItem     OrderItem?    @relation(fields: [orderItemId], references: [id])
+  quantity      Int?
+  userId        String
+  user          User          @relation("RefundCustomer", fields: [userId], references: [id])
+  amount        Int
+  reason        RefundReason
+  description   String?
+  status        RefundStatus  @default(REQUESTED)
+  adminNotes    String?
+  reviewedById  String?
+  reviewedBy    User?         @relation("RefundReviewer", fields: [reviewedById], references: [id])
+  reviewedAt    DateTime?
+  completedAt   DateTime?
+  failureReason String?
+  events        RefundEvent[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([userId])
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+model RefundEvent {
+  id        String       @id @default(cuid())
+  refundId  String
+  refund    Refund       @relation(fields: [refundId], references: [id], onDelete: Cascade)
+  status    RefundStatus
+  note      String?
+  actorId   String?
+  actor     User?        @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt DateTime     @default(now())
+
+  @@index([refundId, createdAt])
+}
+
+// ───────────────────────────── Reviews ─────────────────────────────
+
+enum ReviewStatus {
+  PUBLISHED
+  PENDING
+  HIDDEN
+  REJECTED
+}
+
+model Review {
+  id                 String         @id @default(cuid())
+  productId          String
+  product            Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId             String
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderId            String?
+  order              Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  rating             Int
+  title              String
+  body               String
+  isVerifiedPurchase Boolean        @default(false)
+  status             ReviewStatus   @default(PUBLISHED)
+  reportCount        Int            @default(0)
+  moderationNote     String?
+  editedAt           DateTime?
+  reports            ReviewReport[]
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@unique([productId, userId])
+  @@index([productId, status])
+}
+
+model ReviewReport {
+  id         String   @id @default(cuid())
+  reviewId   String
+  review     Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  reporterId String
+  reporter   User     @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  reason     String
+  createdAt  DateTime @default(now())
+
+  @@unique([reviewId, reporterId])
+}
+
+// ───────────────────────────── Support ─────────────────────────────
+
+enum TicketCategory {
+  ACCOUNT_LOGIN
+  PAYMENT
+  ORDER
+  DELIVERY
+  REFUND
+  PRODUCT_COMPLAINT
+  TECHNICAL
+  GENERAL
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  AWAITING_CUSTOMER
+  ESCALATED
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model SupportTicket {
+  id                  String              @id @default(cuid())
+  reference           String              @unique
+  userId              String
+  user                User                @relation("TicketCustomer", fields: [userId], references: [id])
+  subject             String
+  description         String
+  category            TicketCategory
+  priority            TicketPriority      @default(MEDIUM)
+  status              TicketStatus        @default(OPEN)
+  assignedAgentId     String?
+  assignedAgent       User?               @relation("TicketAgent", fields: [assignedAgentId], references: [id], onDelete: SetNull)
+  orderId             String?
+  order               Order?              @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  paymentId           String?
+  payment             Payment?            @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+  satisfactionRating  Int?
+  satisfactionComment String?
+  resolutionNote      String?
+  reopenCount         Int                 @default(0)
+  escalatedAt         DateTime?
+  resolvedAt          DateTime?
+  closedAt            DateTime?
+  lastActivityAt      DateTime            @default(now())
+  messages            SupportMessage[]
+  attachments         SupportAttachment[]
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([assignedAgentId])
+  @@index([createdAt])
+}
+
+enum SupportMessageKind {
+  MESSAGE
+  INTERNAL_NOTE
+  SYSTEM
+}
+
+model SupportMessage {
+  id          String              @id @default(cuid())
+  ticketId    String
+  ticket      SupportTicket       @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId    String?
+  author      User?               @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  kind        SupportMessageKind  @default(MESSAGE)
+  body        String
+  attachments SupportAttachment[]
+  createdAt   DateTime            @default(now())
+
+  @@index([ticketId, createdAt])
+}
+
+/// Attachments are stored in the database (max 2 MB each) so the app needs no object storage.
+model SupportAttachment {
+  id        String          @id @default(cuid())
+  ticketId  String
+  ticket    SupportTicket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  messageId String?
+  message   SupportMessage? @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  fileName  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime        @default(now())
+
+  @@index([ticketId])
+}
+
+// ───────────────────────────── Notifications ─────────────────────────────
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+  @@index([userId, createdAt])
+}
+
+// ───────────────────────────── Logging & operations ─────────────────────────────
+
+enum AuditResult {
+  SUCCESS
+  FAILURE
+}
+
+model AuditLog {
+  id         String      @id @default(cuid())
+  actorId    String?
+  actor      User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorRole  String?
+  action     String
+  entityType String
+  entityId   String?
+  result     AuditResult @default(SUCCESS)
+  metadata   Json        @default("{}")
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+}
+
+enum LogLevel {
+  DEBUG
+  INFO
+  WARN
+  ERROR
+}
+
+model AppLog {
+  id         String   @id @default(cuid())
+  level      LogLevel
+  source     String
+  message    String
+  requestId  String?
+  method     String?
+  path       String?
+  statusCode Int?
+  durationMs Int?
+  userId     String?
+  context    Json     @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([level, createdAt])
+  @@index([requestId])
+}
+
+enum ScenarioStatus {
+  RUNNING
+  PASSED
+  FAILED
+}
+
+model TestScenarioRun {
+  id            String         @id @default(cuid())
+  reference     String         @unique
+  scenarioKey   String
+  category      String
+  status        ScenarioStatus @default(RUNNING)
+  result        Json           @default("{}")
+  triggeredById String?
+  triggeredBy   User?          @relation(fields: [triggeredById], references: [id], onDelete: SetNull)
+  startedAt     DateTime       @default(now())
+  finishedAt    DateTime?
+  durationMs    Int?
+
+  @@index([startedAt])
+  @@index([scenarioKey])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model RateLimitBucket {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}

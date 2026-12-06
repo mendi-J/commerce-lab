@@ -1,0 +1,1945 @@
+[
+ {
+  "name": "iPhone 13 Pro",
+  "category": "mobile-phones",
+  "brand": "Apple",
+  "sku": "APPL-1001",
+  "price": 1705000,
+  "discountPrice": null,
+  "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/3.webp"
+  ],
+  "stock": 11,
+  "featured": false,
+  "rating": 4.1,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "apple"
+  ]
+ },
+ {
+  "name": "iPhone X",
+  "category": "mobile-phones",
+  "brand": "Apple",
+  "sku": "APPL-1002",
+  "price": 1395000,
+  "discountPrice": null,
+  "description": "The iPhone X is a flagship smartphone featuring a bezel-less OLED display, facial recognition technology (Face ID), and impressive performance. It represents a milestone in iPhone design and innovation.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/3.webp"
+  ],
+  "stock": 39,
+  "featured": false,
+  "rating": 2.5,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "apple"
+  ]
+ },
+ {
+  "name": "Samsung Galaxy S10",
+  "category": "mobile-phones",
+  "brand": "Samsung",
+  "sku": "SAMS-1003",
+  "price": 1085000,
+  "discountPrice": 975000,
+  "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/3.webp"
+  ],
+  "stock": 77,
+  "featured": false,
+  "rating": 3.1,
+  "specifications": {
+   "Brand": "Samsung",
+   "Warranty": "No warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "samsung galaxy"
+  ]
+ },
+ {
+  "name": "Samsung Galaxy S8",
+  "category": "mobile-phones",
+  "brand": "Samsung",
+  "sku": "SAMS-1004",
+  "price": 775000,
+  "discountPrice": 580000,
+  "description": "The Samsung Galaxy S8 is a premium smartphone with an Infinity Display, offering a stunning visual experience. It boasts advanced camera capabilities and cutting-edge technology.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/3.webp"
+  ],
+  "stock": 12,
+  "featured": false,
+  "rating": 4.4,
+  "specifications": {
+   "Brand": "Samsung",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "smartphones",
+   "samsung galaxy"
+  ]
+ },
+ {
+  "name": "Oppo F19 Pro Plus",
+  "category": "mobile-phones",
+  "brand": "Oppo",
+  "sku": "OPPO-1005",
+  "price": 620000,
+  "discountPrice": 525000,
+  "description": "The Oppo F19 Pro Plus is a feature-rich smartphone with a focus on camera capabilities. It boasts advanced photography features and a powerful performance for a premium user experience.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/oppo-f19-pro-plus/3.webp"
+  ],
+  "stock": 0,
+  "featured": false,
+  "rating": 3.5,
+  "specifications": {
+   "Brand": "Oppo",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "oppo"
+  ]
+ },
+ {
+  "name": "Realme XT",
+  "category": "mobile-phones",
+  "brand": "Realme",
+  "sku": "REAL-1006",
+  "price": 540000,
+  "discountPrice": null,
+  "description": "The Realme XT is a feature-rich smartphone with a focus on camera technology. It comes equipped with advanced camera sensors, delivering high-quality photos and videos for photography enthusiasts.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/3.webp"
+  ],
+  "stock": 11,
+  "featured": true,
+  "rating": 4.6,
+  "specifications": {
+   "Brand": "Realme",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "realme"
+  ]
+ },
+ {
+  "name": "Realme C35",
+  "category": "mobile-phones",
+  "brand": "Realme",
+  "sku": "REAL-1007",
+  "price": 232000,
+  "discountPrice": null,
+  "description": "The Realme C35 is a budget-friendly smartphone with a focus on providing essential features for everyday use. It offers a reliable performance and user-friendly experience.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/3.webp"
+  ],
+  "stock": 77,
+  "featured": false,
+  "rating": 4.2,
+  "specifications": {
+   "Brand": "Realme",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "realme"
+  ]
+ },
+ {
+  "name": "Vivo X21",
+  "category": "mobile-phones",
+  "brand": "Vivo",
+  "sku": "VIVO-1008",
+  "price": 775000,
+  "discountPrice": null,
+  "description": "The Vivo X21 is a premium smartphone with a focus on cutting-edge technology. It features an in-display fingerprint sensor, a high-resolution display, and advanced camera capabilities.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/1.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/2.webp",
+   "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/3.webp"
+  ],
+  "stock": 65,
+  "featured": false,
+  "rating": 4.3,
+  "specifications": {
+   "Brand": "Vivo",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "smartphones",
+   "vivo"
+  ]
+ },
+ {
+  "name": "Apple MacBook Pro 14 Inch Space Grey",
+  "category": "computers",
+  "brand": "Apple",
+  "sku": "APPL-1009",
+  "price": 3100000,
+  "discountPrice": null,
+  "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/1.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/2.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+  ],
+  "stock": 8,
+  "featured": false,
+  "rating": 3.6,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "laptops",
+   "apple"
+  ]
+ },
+ {
+  "name": "Asus Zenbook Pro Dual Screen Laptop",
+  "category": "computers",
+  "brand": "Asus",
+  "sku": "ASUS-1010",
+  "price": 2790000,
+  "discountPrice": null,
+  "description": "The Asus Zenbook Pro Dual Screen Laptop is a high-performance device with dual screens, providing productivity and versatility for creative professionals.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/1.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/3.webp"
+  ],
+  "stock": 28,
+  "featured": false,
+  "rating": 4.0,
+  "specifications": {
+   "Brand": "Asus",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "laptops"
+  ]
+ },
+ {
+  "name": "Huawei Matebook X Pro",
+  "category": "computers",
+  "brand": "Huawei",
+  "sku": "HUAW-1011",
+  "price": 2170000,
+  "discountPrice": null,
+  "description": "The Huawei Matebook X Pro is a slim and stylish laptop with a high-resolution touchscreen display, offering a premium experience for users on the go.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/1.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/2.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/3.webp"
+  ],
+  "stock": 51,
+  "featured": false,
+  "rating": 5.0,
+  "specifications": {
+   "Brand": "Huawei",
+   "Warranty": "No warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "laptops"
+  ]
+ },
+ {
+  "name": "Lenovo Yoga 920",
+  "category": "computers",
+  "brand": "Lenovo",
+  "sku": "LENO-1012",
+  "price": 1705000,
+  "discountPrice": 1450000,
+  "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/1.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/2.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/3.webp"
+  ],
+  "stock": 51,
+  "featured": true,
+  "rating": 2.9,
+  "specifications": {
+   "Brand": "Lenovo",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "laptops"
+  ]
+ },
+ {
+  "name": "Dell XPS 13 9300 Laptop",
+  "category": "computers",
+  "brand": "Dell",
+  "sku": "DELL-1013",
+  "price": 2325000,
+  "discountPrice": 1745000,
+  "description": "The New DELL XPS 13 9300 Laptop is a compact and powerful device, featuring a virtually borderless InfinityEdge display and high-end performance for various tasks.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/1.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/2.webp",
+   "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/3.webp"
+  ],
+  "stock": 20,
+  "featured": false,
+  "rating": 2.7,
+  "specifications": {
+   "Brand": "Dell",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "laptops"
+  ]
+ },
+ {
+  "name": "iPad Mini 2021 Starlight",
+  "category": "computers",
+  "brand": "Apple",
+  "sku": "APPL-1014",
+  "price": 775000,
+  "discountPrice": null,
+  "description": "The iPad Mini 2021 in Starlight is a compact and powerful tablet from Apple. Featuring a stunning Retina display, powerful A-series chip, and a sleek design, it offers a premium tablet experience.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/1.webp",
+   "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/2.webp",
+   "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/3.webp",
+   "https://cdn.dummyjson.com/product-images/tablets/ipad-mini-2021-starlight/4.webp"
+  ],
+  "stock": 52,
+  "featured": false,
+  "rating": 3.2,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "electronics",
+   "tablets"
+  ]
+ },
+ {
+  "name": "Samsung Galaxy Tab S8 Plus Grey",
+  "category": "computers",
+  "brand": "Samsung",
+  "sku": "SAMS-1015",
+  "price": 930000,
+  "discountPrice": null,
+  "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/1.webp",
+   "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/2.webp",
+   "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/3.webp",
+   "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/4.webp"
+  ],
+  "stock": 13,
+  "featured": false,
+  "rating": 4.7,
+  "specifications": {
+   "Brand": "Samsung",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "tablets"
+  ]
+ },
+ {
+  "name": "Amazon Echo Plus",
+  "category": "electronics",
+  "brand": "Amazon",
+  "sku": "AMAZ-1016",
+  "price": 155000,
+  "discountPrice": null,
+  "description": "The Amazon Echo Plus is a smart speaker with built-in Alexa voice control. It features premium sound quality and serves as a hub for controlling smart home devices.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/1.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/2.webp"
+  ],
+  "stock": 76,
+  "featured": false,
+  "rating": 5.0,
+  "specifications": {
+   "Brand": "Amazon",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "smart speakers"
+  ]
+ },
+ {
+  "name": "Apple AirPods Max Silver",
+  "category": "electronics",
+  "brand": "Apple",
+  "sku": "APPL-1017",
+  "price": 850000,
+  "discountPrice": 640000,
+  "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/1.webp"
+  ],
+  "stock": 0,
+  "featured": false,
+  "rating": 3.5,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "No warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "electronics",
+   "over-ear headphones"
+  ]
+ },
+ {
+  "name": "Apple HomePod Mini Cosmic Grey",
+  "category": "electronics",
+  "brand": "Apple",
+  "sku": "APPL-1018",
+  "price": 155000,
+  "discountPrice": null,
+  "description": "The Apple HomePod Mini in Cosmic Grey is a compact smart speaker that delivers impressive audio and integrates seamlessly with the Apple ecosystem for a smart home experience.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/1.webp"
+  ],
+  "stock": 54,
+  "featured": true,
+  "rating": 4.6,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "smart speakers"
+  ]
+ },
+ {
+  "name": "Beats Flex Wireless Earphones",
+  "category": "electronics",
+  "brand": "Beats",
+  "sku": "BEAT-1019",
+  "price": 77000,
+  "discountPrice": null,
+  "description": "The Beats Flex Wireless Earphones offer a comfortable and versatile audio experience. With magnetic earbuds and up to 12 hours of battery life, they are ideal for everyday use.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/1.webp"
+  ],
+  "stock": 16,
+  "featured": false,
+  "rating": 4.2,
+  "specifications": {
+   "Brand": "Beats",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "wireless earphones"
+  ]
+ },
+ {
+  "name": "Apple Airpods",
+  "category": "electronics",
+  "brand": "Apple",
+  "sku": "APPL-1020",
+  "price": 201000,
+  "discountPrice": 171000,
+  "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/1.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/2.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/3.webp"
+  ],
+  "stock": 45,
+  "featured": false,
+  "rating": 4.2,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "electronics",
+   "wireless earphones"
+  ]
+ },
+ {
+  "name": "Apple Watch Series 4 Gold",
+  "category": "electronics",
+  "brand": "Apple",
+  "sku": "APPL-1021",
+  "price": 540000,
+  "discountPrice": null,
+  "description": "The Apple Watch Series 4 in Gold is a stylish and advanced smartwatch with features like heart rate monitoring, fitness tracking, and a beautiful Retina display.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/1.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/2.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/3.webp"
+  ],
+  "stock": 37,
+  "featured": false,
+  "rating": 2.7,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "electronics",
+   "smartwatches"
+  ]
+ },
+ {
+  "name": "Apple iPhone Charger",
+  "category": "accessories",
+  "brand": "Apple",
+  "sku": "APPL-1022",
+  "price": 31000,
+  "discountPrice": null,
+  "description": "The Apple iPhone Charger is a high-quality charger designed for fast and efficient charging of your iPhone. Ensure your device stays powered up and ready to go.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/1.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-iphone-charger/2.webp"
+  ],
+  "stock": 56,
+  "featured": false,
+  "rating": 4.2,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "chargers"
+  ]
+ },
+ {
+  "name": "Apple MagSafe Battery Pack",
+  "category": "accessories",
+  "brand": "Apple",
+  "sku": "APPL-1023",
+  "price": 155000,
+  "discountPrice": 124000,
+  "description": "The Apple MagSafe Battery Pack is a portable and convenient way to add extra battery life to your MagSafe-compatible iPhone. Attach it magnetically for a secure connection.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/1.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/2.webp"
+  ],
+  "stock": 28,
+  "featured": false,
+  "rating": 3.6,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "electronics",
+   "power banks"
+  ]
+ },
+ {
+  "name": "Apple Airpower Wireless Charger",
+  "category": "accessories",
+  "brand": "Apple",
+  "sku": "APPL-1024",
+  "price": 124000,
+  "discountPrice": null,
+  "description": "The Apple AirPower Wireless Charger provides a convenient way to charge your compatible Apple devices wirelessly. Simply place your devices on the charging mat for effortless charging.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/1.webp"
+  ],
+  "stock": 34,
+  "featured": true,
+  "rating": 3.7,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "wireless chargers"
+  ]
+ },
+ {
+  "name": "iPhone 12 Silicone Case with MagSafe Plum",
+  "category": "accessories",
+  "brand": "Apple",
+  "sku": "APPL-1025",
+  "price": 46500,
+  "discountPrice": null,
+  "description": "The iPhone 12 Silicone Case with MagSafe in Plum is a stylish and protective case designed for the iPhone 12. It features MagSafe technology for easy attachment of accessories.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/1.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/2.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/3.webp",
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/iphone-12-silicone-case-with-magsafe-plum/4.webp"
+  ],
+  "stock": 17,
+  "featured": false,
+  "rating": 3.6,
+  "specifications": {
+   "Brand": "Apple",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "phone accessories"
+  ]
+ },
+ {
+  "name": "Selfie Stick Monopod",
+  "category": "accessories",
+  "brand": "SnapTech",
+  "sku": "SNAP-1026",
+  "price": 20000,
+  "discountPrice": null,
+  "description": "The Selfie Stick Monopod is a extendable and foldable device for capturing the perfect selfie or group photo. Compatible with smartphones and cameras.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mobile-accessories/selfie-stick-monopod/1.webp"
+  ],
+  "stock": 29,
+  "featured": false,
+  "rating": 3.9,
+  "specifications": {
+   "Brand": "SnapTech",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "electronics",
+   "selfie accessories"
+  ]
+ },
+ {
+  "name": "Black Sun Glasses",
+  "category": "accessories",
+  "brand": "Fashion Shades",
+  "sku": "FASH-1027",
+  "price": 46500,
+  "discountPrice": null,
+  "description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/1.webp",
+   "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/2.webp",
+   "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/3.webp"
+  ],
+  "stock": 39,
+  "featured": false,
+  "rating": 4.4,
+  "specifications": {
+   "Brand": "Fashion Shades",
+   "Warranty": "No warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "eyewear",
+   "sunglasses"
+  ]
+ },
+ {
+  "name": "Classic Sun Glasses",
+  "category": "accessories",
+  "brand": "Fashion Shades",
+  "sku": "FASH-1028",
+  "price": 38500,
+  "discountPrice": 29000,
+  "description": "The Classic Sun Glasses offer a timeless design with a neutral frame and UV-protected lenses. These sunglasses are versatile and suitable for various occasions.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/1.webp",
+   "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/2.webp",
+   "https://cdn.dummyjson.com/product-images/sunglasses/classic-sun-glasses/3.webp"
+  ],
+  "stock": 42,
+  "featured": false,
+  "rating": 3.9,
+  "specifications": {
+   "Brand": "Fashion Shades",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "eyewear",
+   "sunglasses"
+  ]
+ },
+ {
+  "name": "Brown Leather Belt Watch",
+  "category": "accessories",
+  "brand": "Fashion Timepieces",
+  "sku": "FASH-1029",
+  "price": 139000,
+  "discountPrice": null,
+  "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/1.webp",
+   "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/2.webp",
+   "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+  ],
+  "stock": 79,
+  "featured": false,
+  "rating": 4.2,
+  "specifications": {
+   "Brand": "Fashion Timepieces",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "watches",
+   "leather watches"
+  ]
+ },
+ {
+  "name": "Women's Wrist Watch",
+  "category": "accessories",
+  "brand": "Fashion Co.",
+  "sku": "FASH-1030",
+  "price": 201000,
+  "discountPrice": 161000,
+  "description": "The Women's Wrist Watch is a versatile and fashionable timepiece for everyday wear. With a comfortable strap and a simple yet elegant design, it complements various styles.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/3.webp"
+  ],
+  "stock": 15,
+  "featured": true,
+  "rating": 3.5,
+  "specifications": {
+   "Brand": "Fashion Co.",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "watches",
+   "women's watches"
+  ]
+ },
+ {
+  "name": "Blue Women's Handbag",
+  "category": "accessories",
+  "brand": "Fashionista",
+  "sku": "FASH-1031",
+  "price": 77000,
+  "discountPrice": 69000,
+  "description": "The Blue Women's Handbag is a stylish and spacious accessory for everyday use. With a vibrant blue color and multiple compartments, it combines fashion and functionality.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-bags/blue-women's-handbag/3.webp"
+  ],
+  "stock": 48,
+  "featured": false,
+  "rating": 2.9,
+  "specifications": {
+   "Brand": "Fashionista",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "fashion accessories",
+   "handbags"
+  ]
+ },
+ {
+  "name": "Women Handbag Black",
+  "category": "accessories",
+  "brand": "Elegance Collection",
+  "sku": "ELEG-1032",
+  "price": 93000,
+  "discountPrice": null,
+  "description": "The Women Handbag in Black is a classic and versatile accessory that complements various outfits. With a timeless black color and functional design, it's a must-have in every woman's wardrobe.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/3.webp"
+  ],
+  "stock": 16,
+  "featured": false,
+  "rating": 2.9,
+  "specifications": {
+   "Brand": "Elegance Collection",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "fashion accessories",
+   "handbags"
+  ]
+ },
+ {
+  "name": "Green Crystal Earring",
+  "category": "accessories",
+  "brand": "Urban Chic",
+  "sku": "URBA-1033",
+  "price": 46500,
+  "discountPrice": 37000,
+  "description": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/3.webp"
+  ],
+  "stock": 0,
+  "featured": false,
+  "rating": 4.0,
+  "specifications": {
+   "Brand": "Urban Chic",
+   "Warranty": "5 year warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "fashion accessories",
+   "earrings"
+  ]
+ },
+ {
+  "name": "Blue & Black Check Shirt",
+  "category": "fashion",
+  "brand": "Fashion Trends",
+  "sku": "FASH-1034",
+  "price": 46500,
+  "discountPrice": null,
+  "description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/2.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/3.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/4.webp"
+  ],
+  "stock": 58,
+  "featured": false,
+  "rating": 3.6,
+  "specifications": {
+   "Brand": "Fashion Trends",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "clothing",
+   "men's shirts"
+  ]
+ },
+ {
+  "name": "Man Plaid Shirt",
+  "category": "fashion",
+  "brand": "Classic Wear",
+  "sku": "CLAS-1035",
+  "price": 54000,
+  "discountPrice": null,
+  "description": "The Man Plaid Shirt is a timeless and versatile men's shirt with a classic plaid pattern. Its comfortable fit and casual style make it a wardrobe essential for various occasions.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/1.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/2.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/3.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shirts/man-plaid-shirt/4.webp"
+  ],
+  "stock": 66,
+  "featured": false,
+  "rating": 3.5,
+  "specifications": {
+   "Brand": "Classic Wear",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "clothing",
+   "men's shirts"
+  ]
+ },
+ {
+  "name": "Puma Future Rider Trainers",
+  "category": "fashion",
+  "brand": "Puma",
+  "sku": "PUMA-1036",
+  "price": 139000,
+  "discountPrice": 118000,
+  "description": "The Puma Future Rider Trainers offer a blend of retro style and modern comfort. Perfect for casual wear, these trainers provide a fashionable and comfortable option for everyday use.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/2.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/3.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/4.webp"
+  ],
+  "stock": 39,
+  "featured": true,
+  "rating": 4.9,
+  "specifications": {
+   "Brand": "Puma",
+   "Warranty": "5 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "footwear",
+   "casual shoes"
+  ]
+ },
+ {
+  "name": "Nike Air Jordan 1 Red And Black",
+  "category": "fashion",
+  "brand": "Nike",
+  "sku": "NIKE-1037",
+  "price": 232000,
+  "discountPrice": null,
+  "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp",
+   "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+  ],
+  "stock": 76,
+  "featured": false,
+  "rating": 4.8,
+  "specifications": {
+   "Brand": "Nike",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "footwear",
+   "athletic shoes"
+  ]
+ },
+ {
+  "name": "Black Women's Gown",
+  "category": "fashion",
+  "brand": "Lagos Threads",
+  "sku": "LAGO-1038",
+  "price": 201000,
+  "discountPrice": 151000,
+  "description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/3.webp",
+   "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/4.webp"
+  ],
+  "stock": 59,
+  "featured": false,
+  "rating": 3.6,
+  "specifications": {
+   "Brand": "Lagos Threads",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "clothing",
+   "gowns"
+  ]
+ },
+ {
+  "name": "Dress Pea",
+  "category": "fashion",
+  "brand": "Lagos Threads",
+  "sku": "LAGO-1039",
+  "price": 77000,
+  "discountPrice": null,
+  "description": "The Dress Pea is a stylish and comfortable dress with a pea pattern. Perfect for casual outings, it adds a playful and fun element to your wardrobe, making it a great choice for day-to-day wear.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/3.webp",
+   "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/4.webp"
+  ],
+  "stock": 25,
+  "featured": false,
+  "rating": 4.9,
+  "specifications": {
+   "Brand": "Lagos Threads",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "clothing",
+   "dresses"
+  ]
+ },
+ {
+  "name": "Calvin Klein Heel Shoes",
+  "category": "fashion",
+  "brand": "Calvin Klein",
+  "sku": "CALV-1040",
+  "price": 124000,
+  "discountPrice": null,
+  "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/1.webp",
+   "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/2.webp",
+   "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/3.webp",
+   "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/4.webp"
+  ],
+  "stock": 19,
+  "featured": false,
+  "rating": 4.9,
+  "specifications": {
+   "Brand": "Calvin Klein",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "footwear",
+   "heel shoes"
+  ]
+ },
+ {
+  "name": "Girl Summer Dress",
+  "category": "fashion",
+  "brand": "Lagos Threads",
+  "sku": "LAGO-1041",
+  "price": 31000,
+  "discountPrice": null,
+  "description": "The Girl Summer Dress is a cute and breezy dress designed for warm weather. With playful patterns and lightweight fabric, it's perfect for keeping cool and stylish during the summer.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/1.webp",
+   "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/2.webp",
+   "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/3.webp",
+   "https://cdn.dummyjson.com/product-images/tops/girl-summer-dress/4.webp"
+  ],
+  "stock": 22,
+  "featured": false,
+  "rating": 4.8,
+  "specifications": {
+   "Brand": "Lagos Threads",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "clothing",
+   "girls' dresses"
+  ]
+ },
+ {
+  "name": "Bedside Table African Cherry",
+  "category": "home-and-living",
+  "brand": "Furniture Co.",
+  "sku": "FURN-1042",
+  "price": 465000,
+  "discountPrice": 395000,
+  "description": "The Bedside Table in African Cherry is a stylish and functional addition to your bedroom, providing convenient storage space and a touch of elegance.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/1.webp",
+   "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/2.webp",
+   "https://cdn.dummyjson.com/product-images/furniture/bedside-table-african-cherry/3.webp"
+  ],
+  "stock": 62,
+  "featured": true,
+  "rating": 2.9,
+  "specifications": {
+   "Brand": "Furniture Co.",
+   "Warranty": "5 year warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "furniture",
+   "bedside tables"
+  ]
+ },
+ {
+  "name": "Knoll Saarinen Executive Conference Chair",
+  "category": "home-and-living",
+  "brand": "Knoll",
+  "sku": "KNOL-1043",
+  "price": 775000,
+  "discountPrice": null,
+  "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/1.webp",
+   "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/2.webp",
+   "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/3.webp"
+  ],
+  "stock": 57,
+  "featured": false,
+  "rating": 4.9,
+  "specifications": {
+   "Brand": "Knoll",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "furniture",
+   "office chairs"
+  ]
+ },
+ {
+  "name": "Table Lamp",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1044",
+  "price": 77000,
+  "discountPrice": null,
+  "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/home-decoration/table-lamp/1.webp"
+  ],
+  "stock": 67,
+  "featured": false,
+  "rating": 3.5,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "home decor",
+   "lighting"
+  ]
+ },
+ {
+  "name": "Ceramic Plant Pot",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1045",
+  "price": 23000,
+  "discountPrice": null,
+  "description": "The Plant Pot is a stylish container for your favorite plants. With a sleek design, it complements your indoor or outdoor garden, adding a modern touch to your plant display.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/1.webp",
+   "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/2.webp",
+   "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/3.webp",
+   "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/4.webp"
+  ],
+  "stock": 78,
+  "featured": false,
+  "rating": 3.0,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "home decor",
+   "plant accessories"
+  ]
+ },
+ {
+  "name": "House Showpiece Plant",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1046",
+  "price": 62000,
+  "discountPrice": null,
+  "description": "The House Showpiece Plant is an artificial plant that brings a touch of nature to your home without the need for maintenance. It adds greenery and style to any space.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/1.webp",
+   "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/2.webp",
+   "https://cdn.dummyjson.com/product-images/home-decoration/house-showpiece-plant/3.webp"
+  ],
+  "stock": 9,
+  "featured": false,
+  "rating": 4.7,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "home decor",
+   "artificial plants"
+  ]
+ },
+ {
+  "name": "Boxed Blender",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1047",
+  "price": 62000,
+  "discountPrice": null,
+  "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/1.webp",
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/2.webp",
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/3.webp",
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/4.webp"
+  ],
+  "stock": 22,
+  "featured": false,
+  "rating": 4.6,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "5 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "kitchen appliances",
+   "blenders"
+  ]
+ },
+ {
+  "name": "Microwave Oven",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1048",
+  "price": 139000,
+  "discountPrice": null,
+  "description": "The Microwave Oven is a versatile kitchen appliance for quick and efficient cooking, reheating, and defrosting. Its compact size makes it suitable for various kitchen setups.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/1.webp",
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/2.webp",
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/3.webp",
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/microwave-oven/4.webp"
+  ],
+  "stock": 0,
+  "featured": true,
+  "rating": 4.8,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "kitchen appliances",
+   "microwaves"
+  ]
+ },
+ {
+  "name": "Silver Pot With Glass Cap",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1049",
+  "price": 62000,
+  "discountPrice": null,
+  "description": "The Silver Pot with Glass Cap is a stylish and functional cookware item for boiling, simmering, and preparing delicious meals. Its glass cap allows you to monitor cooking progress.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/silver-pot-with-glass-cap/1.webp"
+  ],
+  "stock": 51,
+  "featured": false,
+  "rating": 3.2,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "cookware",
+   "pots"
+  ]
+ },
+ {
+  "name": "Carbon Steel Wok",
+  "category": "home-and-living",
+  "brand": "HomeCraft",
+  "sku": "HOME-1050",
+  "price": 46500,
+  "discountPrice": 35000,
+  "description": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, sautéing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/1.webp"
+  ],
+  "stock": 28,
+  "featured": false,
+  "rating": 4.0,
+  "specifications": {
+   "Brand": "HomeCraft",
+   "Warranty": "2 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "cookware",
+   "woks"
+  ]
+ },
+ {
+  "name": "Premium Long Grain Rice (5kg)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1051",
+  "price": 9500,
+  "discountPrice": null,
+  "description": "High-quality rice, a staple for various cuisines and a versatile base for many dishes.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/rice/1.webp"
+  ],
+  "stock": 41,
+  "featured": false,
+  "rating": 3.2,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "grains"
+  ]
+ },
+ {
+  "name": "Pure Vegetable Cooking Oil (3L)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1052",
+  "price": 7500,
+  "discountPrice": null,
+  "description": "Versatile cooking oil suitable for frying, sautéing, and various culinary applications.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/cooking-oil/1.webp"
+  ],
+  "stock": 30,
+  "featured": false,
+  "rating": 4.8,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "cooking essentials"
+  ]
+ },
+ {
+  "name": "Pure Natural Honey (500g)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1053",
+  "price": 11000,
+  "discountPrice": null,
+  "description": "Pure and natural honey in a convenient jar, perfect for sweetening beverages or drizzling over food.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/honey-jar/1.webp"
+  ],
+  "stock": 21,
+  "featured": false,
+  "rating": 4.0,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "1 month warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "condiments"
+  ]
+ },
+ {
+  "name": "Nescafe Coffee",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1054",
+  "price": 12500,
+  "discountPrice": null,
+  "description": "Quality coffee from Nescafe, available in various blends for a rich and satisfying cup.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/nescafe-coffee/1.webp"
+  ],
+  "stock": 46,
+  "featured": true,
+  "rating": 4.8,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "beverages",
+   "coffee"
+  ]
+ },
+ {
+  "name": "Farm Fresh Eggs (Crate of 30)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1055",
+  "price": 4650,
+  "discountPrice": null,
+  "description": "Fresh eggs, a versatile ingredient for baking, cooking, or breakfast.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/eggs/1.webp"
+  ],
+  "stock": 72,
+  "featured": false,
+  "rating": 2.5,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "dairy"
+  ]
+ },
+ {
+  "name": "Full Cream Milk (1L x 6)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1056",
+  "price": 5500,
+  "discountPrice": null,
+  "description": "Fresh and nutritious milk, a staple for various recipes and daily consumption.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/milk/1.webp"
+  ],
+  "stock": 27,
+  "featured": false,
+  "rating": 2.6,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "dairy"
+  ]
+ },
+ {
+  "name": "Tropical Fruit Juice (1L x 4)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1057",
+  "price": 6000,
+  "discountPrice": null,
+  "description": "Refreshing fruit juice, packed with vitamins and great for staying hydrated.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/juice/1.webp"
+  ],
+  "stock": 28,
+  "featured": false,
+  "rating": 3.9,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "beverages"
+  ]
+ },
+ {
+  "name": "Table Water (75cl x 12)",
+  "category": "groceries",
+  "brand": "Farm Fresh",
+  "sku": "FARM-1058",
+  "price": 1550,
+  "discountPrice": null,
+  "description": "Pure and refreshing bottled water, essential for staying hydrated throughout the day.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/water/1.webp"
+  ],
+  "stock": 75,
+  "featured": false,
+  "rating": 5.0,
+  "specifications": {
+   "Brand": "Farm Fresh",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "beverages"
+  ]
+ },
+ {
+  "name": "Essence Mascara Lash Princess",
+  "category": "beauty-and-personal-care",
+  "brand": "Essence",
+  "sku": "ESSE-1059",
+  "price": 15500,
+  "discountPrice": null,
+  "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp"
+  ],
+  "stock": 49,
+  "featured": false,
+  "rating": 2.6,
+  "specifications": {
+   "Brand": "Essence",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships in 3-5 business days",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "beauty",
+   "mascara"
+  ]
+ },
+ {
+  "name": "Eyeshadow Palette with Mirror",
+  "category": "beauty-and-personal-care",
+  "brand": "Glamour Beauty",
+  "sku": "GLAM-1060",
+  "price": 31000,
+  "discountPrice": null,
+  "description": "The Eyeshadow Palette with Mirror offers a versatile range of eyeshadow shades for creating stunning eye looks. With a built-in mirror, it's convenient for on-the-go makeup application.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/1.webp"
+  ],
+  "stock": 22,
+  "featured": true,
+  "rating": 2.9,
+  "specifications": {
+   "Brand": "Glamour Beauty",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "beauty",
+   "eyeshadow"
+  ]
+ },
+ {
+  "name": "Red Lipstick",
+  "category": "beauty-and-personal-care",
+  "brand": "Chic Cosmetics",
+  "sku": "CHIC-1061",
+  "price": 20000,
+  "discountPrice": null,
+  "description": "The Red Lipstick is a classic and bold choice for adding a pop of color to your lips. With a creamy and pigmented formula, it provides a vibrant and long-lasting finish.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/1.webp"
+  ],
+  "stock": 3,
+  "featured": false,
+  "rating": 4.4,
+  "specifications": {
+   "Brand": "Chic Cosmetics",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "beauty",
+   "lipstick"
+  ]
+ },
+ {
+  "name": "Calvin Klein CK One",
+  "category": "beauty-and-personal-care",
+  "brand": "Calvin Klein",
+  "sku": "CALV-1062",
+  "price": 77000,
+  "discountPrice": 65000,
+  "description": "CK One by Calvin Klein is a classic unisex fragrance, known for its fresh and clean scent. It's a versatile fragrance suitable for everyday wear.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/1.webp",
+   "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/2.webp",
+   "https://cdn.dummyjson.com/product-images/fragrances/calvin-klein-ck-one/3.webp"
+  ],
+  "stock": 80,
+  "featured": false,
+  "rating": 4.4,
+  "specifications": {
+   "Brand": "Calvin Klein",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ]
+ },
+ {
+  "name": "Dior J'adore",
+  "category": "beauty-and-personal-care",
+  "brand": "Dior",
+  "sku": "DIOR-1063",
+  "price": 139000,
+  "discountPrice": null,
+  "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/1.webp",
+   "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/2.webp",
+   "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/3.webp"
+  ],
+  "stock": 18,
+  "featured": false,
+  "rating": 3.8,
+  "specifications": {
+   "Brand": "Dior",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ]
+ },
+ {
+  "name": "Gucci Bloom Eau de Parfum",
+  "category": "beauty-and-personal-care",
+  "brand": "Gucci",
+  "sku": "GUCC-1064",
+  "price": 124000,
+  "discountPrice": null,
+  "description": "Gucci Bloom by Gucci is a floral and captivating fragrance, with notes of tuberose, jasmine, and Rangoon creeper. It's a modern and romantic scent.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/1.webp",
+   "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/2.webp",
+   "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/3.webp"
+  ],
+  "stock": 16,
+  "featured": false,
+  "rating": 2.7,
+  "specifications": {
+   "Brand": "Gucci",
+   "Warranty": "6 months warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "fragrances",
+   "perfumes"
+  ]
+ },
+ {
+  "name": "Olay Ultra Moisture Shea Butter Body Wash",
+  "category": "beauty-and-personal-care",
+  "brand": "Olay",
+  "sku": "OLAY-1065",
+  "price": 20000,
+  "discountPrice": null,
+  "description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/1.webp",
+   "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/2.webp",
+   "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/3.webp"
+  ],
+  "stock": 76,
+  "featured": false,
+  "rating": 4.5,
+  "specifications": {
+   "Brand": "Olay",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "30 days return policy"
+  },
+  "tags": [
+   "personal care",
+   "body wash"
+  ]
+ },
+ {
+  "name": "Vaseline Men Body and Face Lotion",
+  "category": "beauty-and-personal-care",
+  "brand": "Vaseline",
+  "sku": "VASE-1066",
+  "price": 15500,
+  "discountPrice": null,
+  "description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/1.webp",
+   "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/2.webp",
+   "https://cdn.dummyjson.com/product-images/skin-care/vaseline-men-body-and-face-lotion/3.webp"
+  ],
+  "stock": 24,
+  "featured": true,
+  "rating": 3.2,
+  "specifications": {
+   "Brand": "Vaseline",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "personal care",
+   "body lotion"
+  ]
+ },
+ {
+  "name": "Pro Match Football",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1067",
+  "price": 28000,
+  "discountPrice": null,
+  "description": "The Football, also known as a soccer ball, is the standard ball used in the sport of football (soccer). It is designed for kicking and passing in the game.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/football/1.webp"
+  ],
+  "stock": 78,
+  "featured": false,
+  "rating": 3.3,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "Lifetime warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "football"
+  ]
+ },
+ {
+  "name": "Indoor/Outdoor Basketball",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1068",
+  "price": 23000,
+  "discountPrice": 17000,
+  "description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/1.webp"
+  ],
+  "stock": 35,
+  "featured": false,
+  "rating": 4.7,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "1 year warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "basketball"
+  ]
+ },
+ {
+  "name": "Tennis Racket",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1069",
+  "price": 77000,
+  "discountPrice": null,
+  "description": "The Tennis Racket is an essential piece of equipment used in the sport of tennis. It features a frame with strings and a grip, allowing players to hit the tennis ball.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/1.webp"
+  ],
+  "stock": 33,
+  "featured": false,
+  "rating": 4.0,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "5 year warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "tennis"
+  ]
+ },
+ {
+  "name": "Beach Volleyball",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1070",
+  "price": 18500,
+  "discountPrice": null,
+  "description": "The Volleyball is a standard ball used in the sport of volleyball. It is designed for passing, setting, and spiking over the net during volleyball matches.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/volleyball/1.webp"
+  ],
+  "stock": 59,
+  "featured": false,
+  "rating": 3.8,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships in 1 week",
+   "Returns": "90 days return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "volleyball"
+  ]
+ },
+ {
+  "name": "Protein Powder",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1071",
+  "price": 31000,
+  "discountPrice": null,
+  "description": "Nutrient-packed protein powder, ideal for supplementing your diet with essential proteins.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/groceries/protein-powder/1.webp"
+  ],
+  "stock": 55,
+  "featured": false,
+  "rating": 4.2,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "1 week warranty",
+   "Shipping": "Ships in 1 month",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "health supplements"
+  ]
+ },
+ {
+  "name": "Feather Shuttlecock",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1072",
+  "price": 9500,
+  "discountPrice": null,
+  "description": "The Feather Shuttlecock is used in the sport of badminton. It features natural feathers and is designed for high-speed play, providing stability and accuracy during matches.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/feather-shuttlecock/1.webp"
+  ],
+  "stock": 74,
+  "featured": true,
+  "rating": 2.9,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "3 year warranty",
+   "Shipping": "Ships in 1-2 business days",
+   "Returns": "60 days return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "badminton"
+  ]
+ },
+ {
+  "name": "Iron Golf",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1073",
+  "price": 77000,
+  "discountPrice": null,
+  "description": "The Iron Golf is a type of golf club designed for various golf shots. It features a solid metal head and is used for approach shots, chipping, and other golfing techniques.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/iron-golf/1.webp"
+  ],
+  "stock": 39,
+  "featured": false,
+  "rating": 4.4,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships in 2 weeks",
+   "Returns": "7 days return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "golf"
+  ]
+ },
+ {
+  "name": "Basketball Rim",
+  "category": "sports-and-fitness",
+  "brand": "ProSport",
+  "sku": "PROS-1074",
+  "price": 62000,
+  "discountPrice": 49500,
+  "description": "The Basketball Rim is a sturdy hoop and net assembly mounted on a basketball backboard. It provides a target for shooting and scoring in the game of basketball.",
+  "images": [
+   "https://cdn.dummyjson.com/product-images/sports-accessories/basketball-rim/1.webp"
+  ],
+  "stock": 10,
+  "featured": false,
+  "rating": 4.6,
+  "specifications": {
+   "Brand": "ProSport",
+   "Warranty": "3 months warranty",
+   "Shipping": "Ships overnight",
+   "Returns": "No return policy"
+  },
+  "tags": [
+   "sports equipment",
+   "basketball"
+  ]
+ }
+]
