@@ -168,7 +168,7 @@ export function ContactCard({ account }: { account: ProfileAccount }) {
           <div className="min-w-0 flex-1">
             <p className="text-xs text-slate-500">Email</p>
             <p className="flex flex-wrap items-center gap-2 font-medium text-slate-900" data-testid="profile-email">
-              {account.email} {account.emailVerifiedAt ? <Badge tone="green">Verified</Badge> : <Badge tone="amber">Unverified</Badge>}
+              <span className="min-w-0 break-all">{account.email}</span> {account.emailVerifiedAt ? <Badge tone="green">Verified</Badge> : <Badge tone="amber">Unverified</Badge>}
             </p>
           </div>
           {!account.emailVerifiedAt && (
