@@ -120,7 +120,9 @@ export function Stat({ label, value, hint, icon: Icon, tone = "slate" }: { label
 /** Table primitives with consistent styling. */
 export function Table({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    // `relative` keeps absolutely positioned descendants (e.g. sr-only labels) inside the scroll area;
+    // otherwise they escape it and widen the page on phones.
+    <div className={cn("relative overflow-x-auto", className)}>
       <table className="w-full min-w-[640px] text-left text-sm">{children}</table>
     </div>
   );

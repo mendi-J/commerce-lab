@@ -150,12 +150,13 @@ export async function setDiscountActive(actor: Actor, id: string, isActive: bool
 
 export async function listDiscounts(opts: { q?: string; status?: "active" | "inactive" | "expired"; page: number; pageSize: number }) {
   const now = new Date();
-  const where: Prisma.DiscountWhereInput = {
-    ...(opts.q ? { OR: [{ code: { contains: opts.q, mode: "insensitive" } }, { description: { contains: opts.q, mode: "insensitive" } }] } : {}),
-    ...(opts.status === "active" ? { isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] } : {}),
-    ...(opts.status === "inactive" ? { isActive: false } : {}),
-    ...(opts.status === "expired" ? { expiresAt: { lte: now } } : {}),
-  };
+  // Each condition is its own AND clause so the search and "active" filters can both use OR.
+  const and: Prisma.DiscountWhereInput[] = [];
+  if (opts.q) and.push({ OR: [{ code: { contains: opts.q, mode: "insensitive" } }, { description: { contains: opts.q, mode: "insensitive" } }] });
+  if (opts.status === "active") and.push({ isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] });
+  if (opts.status === "inactive") and.push({ isActive: false });
+  if (opts.status === "expired") and.push({ expiresAt: { lte: now } });
+  const where: Prisma.DiscountWhereInput = { AND: and };
   const [items, total] = await Promise.all([
     prisma.discount.findMany({
       where,

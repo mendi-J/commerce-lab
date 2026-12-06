@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { requireStaff } from "@/lib/auth/guards";
+import { getCurrentUser } from "@/lib/auth/session";
+import { LoginRedirect } from "@/components/admin/login-redirect";
 import { can } from "@/lib/auth/rbac";
 import { ADMIN_NAV } from "@/components/admin/nav-config";
 import { AdminSidebar } from "@/components/admin/sidebar";
@@ -9,6 +12,9 @@ export const metadata: Metadata = { title: { default: "Admin", template: "%s · 
 
 /** All /admin pages except /admin/login live in this route group and require a staff role. */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  // Layouts don't know the requested path, so signed-out visitors are redirected client-side to keep
+  // the deep link. Nothing below renders without a session.
+  if (!(await getCurrentUser())) return <Suspense><LoginRedirect /></Suspense>;
   const user = await requireStaff();
   const sections = ADMIN_NAV.map((s) => ({ ...s, items: s.items.filter((i) => can(user.role, i.permission)) })).filter((s) => s.items.length);
   return (

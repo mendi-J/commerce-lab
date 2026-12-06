@@ -11,6 +11,10 @@ export const metadata: Metadata = {
   description: "CommerceLab is an online marketplace for phones, computers, fashion, home goods and groceries, delivered across Nigeria.",
 };
 
+// Every page depends on the session or live data, so render at request time. This also keeps
+// `next build` from needing a database connection.
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = { themeColor: "#12846b" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

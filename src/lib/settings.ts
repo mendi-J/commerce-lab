@@ -41,8 +41,10 @@ export const DEFAULT_SETTINGS = {
   simulation: {} as SimulationSettings,
 };
 
-type SettingKey = keyof typeof DEFAULT_SETTINGS;
-type SettingValue<K extends SettingKey> = (typeof DEFAULT_SETTINGS)[K];
+type SettingTypes = { delivery: DeliverySettings; commerce: CommerceSettings; simulation: SimulationSettings };
+type SettingKey = keyof SettingTypes;
+/** Declared types rather than the defaults' literal types, so e.g. `enabled: false` is accepted. */
+type SettingValue<K extends SettingKey> = SettingTypes[K];
 
 const cache = new Map<string, { value: unknown; at: number }>();
 const TTL_MS = 3000;

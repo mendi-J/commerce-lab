@@ -81,7 +81,7 @@ export function errorResponse(err: unknown, requestId: string) {
   }
   const res = NextResponse.json({ error: { ...body, requestId } }, { status });
   res.headers.set("x-request-id", requestId);
-  if (status === 429 && err instanceof AppError && typeof err.details?.retryAfterSec === "number") {
+  if ((status === 429 || status === 503) && err instanceof AppError && typeof err.details?.retryAfterSec === "number") {
     res.headers.set("retry-after", String(err.details.retryAfterSec));
   }
   return res;

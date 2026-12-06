@@ -304,7 +304,13 @@ export async function submitOnboardingStep(actor: Actor, step: number, input: un
       break;
     }
     case 4: {
-      const { action, code } = parse(z.object({ action: z.enum(["send", "verify"]), code: z.string().optional() }), input);
+      const { action, code } = parse(z.object({ action: z.enum(["send", "verify", "continue"]), code: z.string().optional() }), input);
+      if (action === "continue") {
+        // Already verified (e.g. earlier from the profile page): advance without a new code.
+        const u = await prisma.user.findUniqueOrThrow({ where: { id: actor.id }, select: { phoneVerifiedAt: true } });
+        if (!u.phoneVerifiedAt) throw validationError({ code: "Verify your phone number first" });
+        break;
+      }
       if (action === "send") return { ...(await sendPhoneVerification(actor.id)), state: await getOnboarding(actor.id) };
       if (!code || !/^\d{6}$/.test(code)) throw validationError({ code: "Enter the 6-digit code" });
       await verifyPhone(actor.id, code);

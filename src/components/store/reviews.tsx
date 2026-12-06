@@ -1,11 +1,11 @@
 "use client";
 
+import { TimeAgo } from "@/components/ui/time-ago";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, Flag, MessageSquare, Star } from "lucide-react";
 import { api, ApiError } from "@/lib/client";
-import { timeAgo } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/field";
 import { Alert, EmptyState, Skeleton, Stars } from "@/components/ui/misc";
@@ -27,20 +27,26 @@ export function Reviews({ slug, rating, reviewCount, distribution, eligibility, 
   const [writing, setWriting] = useState<Review | "new" | null>(null);
   const [reporting, setReporting] = useState<Review | null>(null);
 
-  const load = useCallback(async () => {
-    setError(null);
-    try {
-      const qs = new URLSearchParams({ page: String(page), pageSize: "5", sort, ...(filter ? { rating: String(filter) } : {}) });
-      const d = await api<{ items: Review[]; total: number }>(`/api/v1/products/${slug}/reviews?${qs}`);
-      setItems(d.items);
-      setTotal(d.total);
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Couldn't load reviews");
-    }
-  }, [slug, page, sort, filter]);
+  // Bumping reloadKey refetches (retry, or after writing a review).
+  const [reloadKey, setReloadKey] = useState(0);
+  const load = useCallback(() => setReloadKey((k) => k + 1), []);
   useEffect(() => {
-    load();
-  }, [load]);
+    let cancelled = false;
+    const qs = new URLSearchParams({ page: String(page), pageSize: "5", sort, ...(filter ? { rating: String(filter) } : {}) });
+    api<{ items: Review[]; total: number }>(`/api/v1/products/${slug}/reviews?${qs}`)
+      .then((d) => {
+        if (cancelled) return;
+        setError(null);
+        setItems(d.items);
+        setTotal(d.total);
+      })
+      .catch((e) => {
+        if (!cancelled) setError(e instanceof ApiError ? e.message : "Couldn't load reviews");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, page, sort, filter, reloadKey]);
 
   const max = Math.max(1, ...distribution.map((d) => d.count));
   return (
@@ -74,7 +80,7 @@ export function Reviews({ slug, rating, reviewCount, distribution, eligibility, 
             </Button>
           ) : (
             <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-600">
-              {signedIn ? eligibility.reason : <><Link href={`/login?next=/products/${slug}`} className="font-medium text-brand-700 hover:underline">Sign in</Link> to review products you've received.</>}
+              {signedIn ? eligibility.reason : <><Link href={`/login?next=/products/${slug}`} className="font-medium text-brand-700 hover:underline">Sign in</Link> to review products you&apos;ve received.</>}
             </p>
           )}
         </div>
@@ -101,7 +107,7 @@ export function Reviews({ slug, rating, reviewCount, distribution, eligibility, 
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
                   <span>{r.author}</span>
                   {r.isVerifiedPurchase && <span className="inline-flex items-center gap-1 text-emerald-700"><BadgeCheck className="h-3.5 w-3.5" /> Verified purchase</span>}
-                  <span>{timeAgo(r.createdAt)}{r.editedAt ? " · edited" : ""}</span>
+                  <span><TimeAgo date={r.createdAt} />{r.editedAt ? " · edited" : ""}</span>
                   {viewerId === r.authorId ? (
                     <button type="button" onClick={() => setWriting(r)} className="font-medium text-brand-700 hover:underline">Edit</button>
                   ) : signedIn ? (

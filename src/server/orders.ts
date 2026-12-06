@@ -38,6 +38,12 @@ export const ADMIN_TRANSITIONS: Partial<Record<OrderStatus, OrderStatus[]>> = {
   PAYMENT_PENDING: ["CANCELLED"],
 };
 
+/** Transitions for a specific order: pickup orders are collected at the hub, so they skip shipping. */
+export function adminTransitionsFor(order: Pick<Order, "status" | "deliveryMethod">): OrderStatus[] {
+  if (order.deliveryMethod === "PICKUP" && order.status === "READY_FOR_DISPATCH") return ["DELIVERED", "CANCELLED"];
+  return ADMIN_TRANSITIONS[order.status] ?? [];
+}
+
 const PAID_ACTIVE: OrderStatus[] = ["CONFIRMED", "PROCESSING", "READY_FOR_DISPATCH", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "REFUND_REQUESTED"];
 
 export async function addHistory(tx: Tx, orderId: string, status: OrderStatus, note?: string, actorId?: string | null) {
@@ -375,7 +381,7 @@ export async function adminUpdateStatus(actor: Actor, orderId: string, input: un
   const order = await prisma.order.findUnique({ where: { id: orderId } });
   if (!order) throw notFound("Order");
   if (data.status === "CANCELLED") return cancelOrder(actor, orderId, data.note || "Cancelled by administrator", meta, { asStaff: true });
-  const allowed = ADMIN_TRANSITIONS[order.status] ?? [];
+  const allowed = adminTransitionsFor(order);
   if (!allowed.includes(data.status)) {
     throw unprocessable(`Can't move an order from ${ORDER_STATUS_LABELS[order.status]} to ${ORDER_STATUS_LABELS[data.status]}`, "INVALID_ORDER_TRANSITION", { allowed });
   }

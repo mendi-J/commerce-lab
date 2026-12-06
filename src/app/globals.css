@@ -27,6 +27,10 @@
   body {
     @apply bg-slate-50 text-slate-900;
   }
+  /* Grid items default to min-width:auto, which lets a wide table or chart stretch the whole page on phones. */
+  .grid > * {
+    min-width: 0;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
   }

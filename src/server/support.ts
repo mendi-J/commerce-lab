@@ -83,6 +83,9 @@ async function systemMessage(tx: Tx, ticketId: string, body: string, actorId?: s
 
 // ───────────── Customer actions ─────────────
 
+/** Multipart forms send booleans as strings; z.coerce.boolean() would turn "false" into true. */
+const formBoolean = z.preprocess((v) => v === true || v === "true" || v === "1" || v === "on", z.boolean());
+
 export const createTicketSchema = z.object({
   category: z.enum(Object.keys(TICKET_CATEGORY_LABELS) as [TicketCategory, ...TicketCategory[]], { error: "Choose a category" }),
   subject: z.string().trim().min(5, "Subject must be at least 5 characters").max(120),
@@ -139,14 +142,24 @@ async function loadTicket(actor: Actor, ticketId: string) {
   return t;
 }
 
+/**
+ * Locks the ticket row for the rest of the transaction and returns its current state, so concurrent
+ * replies and status changes on one ticket are applied one after another instead of overwriting each other.
+ */
+async function lockTicket(tx: Tx, id: string) {
+  await tx.$queryRaw`SELECT "id" FROM "SupportTicket" WHERE "id" = ${id} FOR UPDATE`;
+  return tx.supportTicket.findUniqueOrThrow({ where: { id } });
+}
+
 export async function addMessage(actor: Actor, ticketId: string, input: unknown, files: File[], meta: Meta) {
-  const data = parse(z.object({ body: z.string().trim().min(1, "Write a message").max(5000), internal: z.coerce.boolean().optional().default(false), setStatus: z.enum(["IN_PROGRESS", "AWAITING_CUSTOMER", "RESOLVED"]).optional() }), input);
-  const ticket = await loadTicket(actor, ticketId);
+  const data = parse(z.object({ body: z.string().trim().min(1, "Write a message").max(5000), internal: formBoolean, setStatus: z.enum(["IN_PROGRESS", "AWAITING_CUSTOMER", "RESOLVED"]).optional() }), input);
+  const loaded = await loadTicket(actor, ticketId);
   const staff = isStaff(actor.role as never);
   if (data.internal && !staff) throw forbidden();
-  if (ticket.status === "CLOSED" && !staff) throw unprocessable("This ticket is closed. Reopen it to continue the conversation.", "TICKET_CLOSED");
+  if (loaded.status === "CLOSED" && !staff) throw unprocessable("This ticket is closed. Reopen it to continue the conversation.", "TICKET_CLOSED");
   const attachments = await readAttachments(files);
   return prisma.$transaction(async (tx) => {
+    const ticket = await lockTicket(tx, loaded.id);
     const msg = await tx.supportMessage.create({ data: { ticketId: ticket.id, authorId: actor.id, body: data.body, kind: data.internal ? "INTERNAL_NOTE" : "MESSAGE" } });
     for (const a of attachments) await tx.supportAttachment.create({ data: { ...a, data: new Uint8Array(a.data), ticketId: ticket.id, messageId: msg.id } });
     let status = ticket.status;
@@ -208,14 +221,15 @@ export const agentUpdateSchema = z.object({
 
 export async function agentUpdateTicket(actor: Actor, ticketId: string, input: unknown, meta: Meta) {
   const data = parse(agentUpdateSchema, input);
-  const ticket = await loadTicket(actor, ticketId);
-  if (data.status === "RESOLVED" && !data.resolutionNote && !ticket.resolutionNote) throw validationError({ resolutionNote: "Add a resolution note" });
+  const loaded = await loadTicket(actor, ticketId);
+  if (data.status === "RESOLVED" && !data.resolutionNote && !loaded.resolutionNote) throw validationError({ resolutionNote: "Add a resolution note" });
   if (data.status === "ESCALATED" && !data.escalationReason) throw validationError({ escalationReason: "Explain why this needs escalation" });
   if (data.assignedAgentId) {
     const agent = await prisma.user.findFirst({ where: { id: data.assignedAgentId, role: { name: { in: ["SUPPORT", "ADMIN"] } }, status: "ACTIVE" } });
     if (!agent) throw validationError({ assignedAgentId: "Choose an active support agent" });
   }
   return prisma.$transaction(async (tx) => {
+    const ticket = await lockTicket(tx, loaded.id);
     const changes: string[] = [];
     const update: Prisma.SupportTicketUpdateInput = { lastActivityAt: new Date() };
     if (data.priority && data.priority !== ticket.priority) {
