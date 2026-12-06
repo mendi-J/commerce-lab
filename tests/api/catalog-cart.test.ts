@@ -80,7 +80,8 @@ describe("cart", () => {
 
   it("updates, saves for later, rejects over-stock and applies discount codes", async () => {
     const { client } = await newCustomer("cart");
-    const p = await pickProduct(client);
+    // 3 units must reach WELCOME10's ₦20,000 minimum purchase, or the code is (correctly) refused.
+    const p = await pickProduct(client, { minPrice: 7_000, maxPrice: 60_000 });
     const add = await client.post("/api/v1/cart/items", { productId: p.id, quantity: 1 });
     expect(add.status).toBeLessThan(300);
     let cart = await client.get("/api/v1/cart");

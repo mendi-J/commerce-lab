@@ -98,8 +98,8 @@ export async function newCustomer(tag: string) {
 }
 
 /** Picks an in-stock product priced in a range, with enough units for the test. */
-export async function pickProduct(c: Client, opts: { minStock?: number; maxPrice?: number } = {}) {
-  const r = await c.get(`/api/v1/products?inStock=true&sort=price_asc&pageSize=40${opts.maxPrice ? `&maxPrice=${opts.maxPrice}` : ""}`);
+export async function pickProduct(c: Client, opts: { minStock?: number; minPrice?: number; maxPrice?: number } = {}) {
+  const r = await c.get(`/api/v1/products?inStock=true&sort=price_asc&pageSize=40${opts.minPrice ? `&minPrice=${opts.minPrice}` : ""}${opts.maxPrice ? `&maxPrice=${opts.maxPrice}` : ""}`);
   const pool = r.data.items.filter((x: any) => (x.stock?.available ?? 0) >= (opts.minStock ?? 10));
   if (!pool.length) throw new Error("no suitable product");
   return pool[Math.floor(Math.random() * pool.length)];
