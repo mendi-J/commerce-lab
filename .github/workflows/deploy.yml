@@ -115,6 +115,11 @@ jobs:
 
   production:
     needs: staging
+    # Production is not provisioned yet. The job is skipped until the repository variable
+    # PRODUCTION_DEPLOY_ENABLED is set to "true" (after the production Neon project, Hyperdrive
+    # config, `production` environment with required reviewers and its secrets exist). Without this
+    # gate, GitHub would create an unprotected `production` environment on the first push to main.
+    if: vars.PRODUCTION_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # The `production` environment requires reviewer approval, so nothing below (migrations
