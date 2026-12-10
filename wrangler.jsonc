@@ -46,8 +46,8 @@
       "name": "commercelab-staging",
       "routes": [{ "pattern": "staging.commercelab.appsentral.co", "custom_domain": true }],
       "placement": { "mode": "smart" },
-      // Cache-disabled Hyperdrive config for the staging Neon database (created in a later step).
-      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_STAGING_HYPERDRIVE_ID" }],
+      // Hyperdrive config "commercelab-staging" (caching disabled) → Neon project commercelab-staging.
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "161defb901b84fe4abbbffbc7e2c744c" }],
       // Staging is for QA behind Cloudflare Access: verification emails readable at /dev/mailbox,
       // demo accounts seeded, Test Lab failure simulation available.
       "vars": {
