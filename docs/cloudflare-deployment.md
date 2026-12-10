@@ -87,7 +87,7 @@ Seeding a hosted database also needs `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the 
 ## Provisioning (separately approved steps, in order)
 
 1. Confirm `appsentral.co` is an active zone in the Cloudflare account that will host the Workers, on the Workers Paid plan.
-2. Create Neon projects for staging and production in `aws-eu-central-1` (confirm the region first), PostgreSQL 16, with point-in-time restore enabled.
+2. Neon staging: the repository is linked to Neon project `commercelab-staging` (`patient-forest-27199643`, Free plan, `aws-eu-central-1`, PostgreSQL 16; see `neon.ts` and `.neon`). Its default branch is named `production` by Neon, but it is the **staging** database: `commercelab`, with the schema migrated and not seeded. `neon env pull` writes `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct). Use the direct URL for the staging Hyperdrive config and the `staging` environment's `DIRECT_DATABASE_URL`. Production still needs its own Neon project, with point-in-time restore enabled.
 3. Create Hyperdrive configs with caching disabled, then put the IDs into `wrangler.jsonc` (`REPLACE_WITH_…`):
    `npx wrangler hyperdrive create commercelab-staging --connection-string="<staging direct (non-pooled) Neon URL>" --caching-disabled`, and the same for `commercelab-production`.
 4. Set the Worker secrets: `npx wrangler secret put SESSION_SECRET --env staging` and `--env production`, with different values.

@@ -18,6 +18,8 @@ env:
   NEXT_TELEMETRY_DISABLED: "1"
   WRANGLER_SEND_METRICS: "false"
   DATABASE_URL: postgresql://commercelab:commercelab@localhost:5432/commercelab?schema=public
+  # Prisma Migrate's direct connection (prisma/schema.prisma directUrl); no pooler in CI.
+  DATABASE_URL_UNPOOLED: postgresql://commercelab:commercelab@localhost:5432/commercelab?schema=public
   # The Workers preview reaches the same database through its HYPERDRIVE binding.
   CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://commercelab:commercelab@localhost:5432/commercelab
   PREVIEW_URL: http://localhost:8787
@@ -61,7 +63,7 @@ jobs:
         run: npx prisma migrate deploy
 
       - name: Check the schema matches the migrations
-        run: npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+        run: npx prisma migrate diff --from-url "$DATABASE_URL_UNPOOLED" --to-schema-datamodel prisma/schema.prisma --exit-code
 
       - name: Seed the test database
         run: npm run db:seed

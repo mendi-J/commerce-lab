@@ -89,6 +89,7 @@ jobs:
         run: npx prisma migrate deploy
         env:
           DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DIRECT_DATABASE_URL }}
 
       - name: Deploy the staging Worker
         run: npx opennextjs-cloudflare deploy --env staging
@@ -148,6 +149,7 @@ jobs:
         run: npx prisma migrate deploy
         env:
           DATABASE_URL: ${{ secrets.DIRECT_DATABASE_URL }}
+          DATABASE_URL_UNPOOLED: ${{ secrets.DIRECT_DATABASE_URL }}
 
       - name: Deploy the production Worker
         id: deploy

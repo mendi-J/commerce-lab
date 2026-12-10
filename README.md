@@ -195,7 +195,8 @@ All settings are environment variables; see [`.env.example`](.env.example).
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `DATABASE_URL` | yes | | PostgreSQL connection string |
+| `DATABASE_URL` | yes | | PostgreSQL connection string. On Neon, the pooled (`-pooler`) endpoint |
+| `DATABASE_URL_UNPOOLED` | yes (Prisma CLI) | `DATABASE_URL` in the Docker image | Direct connection used by Prisma Migrate. Same as `DATABASE_URL` for a plain PostgreSQL server; the non-pooled endpoint on Neon |
 | `SESSION_SECRET` | yes (prod) | | 32+ random characters. Used to hash session tokens and one-time codes |
 | `APP_URL` | yes | `http://localhost:3300` | Public URL, used in email links and CSRF origin checks |
 | `SESSION_TTL_HOURS` | | `12` | Session lifetime |
