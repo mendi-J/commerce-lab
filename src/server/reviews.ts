@@ -1,3 +1,4 @@
+import "server-only";
 import type { Prisma, ReviewStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma, type Tx } from "@/lib/db";

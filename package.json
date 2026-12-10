@@ -7,28 +7,39 @@
     "build": "prisma generate && next build",
     "start": "next start -p 3300",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:seed": "tsx prisma/seed.ts",
-    "db:reset": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts --force",
+    "db:seed": "tsx --conditions=react-server prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force --skip-seed && tsx --conditions=react-server prisma/seed.ts --force",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:api": "vitest run tests/api",
     "test:e2e": "playwright test",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "cf:build": "opennextjs-cloudflare build && node scripts/cf-postbuild.mjs",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy:staging": "opennextjs-cloudflare deploy --env staging",
+    "cf:deploy:production": "opennextjs-cloudflare deploy --env production",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv --include-runtime=false --include-main-module=false cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@neon/config": "^1.14.19",
+    "@neon/env": "^2.1.22",
+    "@opennextjs/cloudflare": "1.20.20",
+    "@prisma/adapter-pg": "6.19.3",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "lucide-react": "^1.88.0",
     "next": "16.5.0",
     "pdfkit": "^0.21.0",
+    "pg": "8.23.1",
     "prisma": "^6.19.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "^3.11.3",
+    "server-only": "0.0.1",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
@@ -38,6 +49,7 @@
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^24.19.4",
     "@types/pdfkit": "^0.17.7",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
@@ -45,9 +57,13 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.171.0"
   },
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx --conditions=react-server prisma/seed.ts"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

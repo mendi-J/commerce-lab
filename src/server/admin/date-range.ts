@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Date-range presets for admin dashboards, evaluated in the business timezone (Africa/Lagos, UTC+1,
  * no daylight saving). Ranges are half-open: [from, to).

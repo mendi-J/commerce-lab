@@ -1,3 +1,4 @@
+import "server-only";
 import { randomInt } from "crypto";
 import type { Order, Payment } from "@prisma/client";
 import { prisma } from "@/lib/db";

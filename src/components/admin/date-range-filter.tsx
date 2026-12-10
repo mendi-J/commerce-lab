@@ -24,7 +24,7 @@ export function DateRangeFilter({ preset, fromDay, toDay }: { preset: string; fr
   const go = (q: string) => start(() => router.push(`${pathname}?${q}`));
   return (
     <div className="flex flex-wrap items-center gap-2" data-testid="date-range-filter">
-      <div role="group" aria-label="Date range" className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm">
+      <div role="group" aria-label="Date range" className="inline-flex max-w-full flex-wrap rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm">
         {PRESETS.map((p) => (
           <button
             key={p.key}
@@ -34,19 +34,19 @@ export function DateRangeFilter({ preset, fromDay, toDay }: { preset: string; fr
               setCustom(false);
               go(`range=${p.key}`);
             }}
-            className={cn("rounded-md px-2.5 py-1.5 text-sm", preset === p.key && !custom ? "bg-slate-900 font-medium text-white" : "text-slate-600 hover:bg-slate-100")}
+            className={cn("whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm", preset === p.key && !custom ? "bg-slate-900 font-medium text-white" : "text-slate-600 hover:bg-slate-100")}
             data-testid={`range-${p.key}`}
           >
             {p.label}
           </button>
         ))}
-        <button type="button" aria-pressed={custom} onClick={() => setCustom(true)} className={cn("inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm", custom ? "bg-slate-900 font-medium text-white" : "text-slate-600 hover:bg-slate-100")} data-testid="range-custom">
+        <button type="button" aria-pressed={custom} onClick={() => setCustom(true)} className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm", custom ? "bg-slate-900 font-medium text-white" : "text-slate-600 hover:bg-slate-100")} data-testid="range-custom">
           <CalendarRange className="h-4 w-4" /> Custom
         </button>
       </div>
       {custom && (
         <form
-          className="flex items-center gap-1.5"
+          className="flex flex-wrap items-center gap-1.5"
           onSubmit={(e) => {
             e.preventDefault();
             if (from && to) go(`range=custom&from=${from}&to=${to}`);

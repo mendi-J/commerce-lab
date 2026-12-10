@@ -1,3 +1,4 @@
+import "server-only";
 import type { DeliveryMethod, Discount, Prisma } from "@prisma/client";
 import { z } from "zod";
 import { prisma, type Tx } from "@/lib/db";

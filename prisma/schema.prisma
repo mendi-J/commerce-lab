@@ -2,13 +2,20 @@
 // Money is stored as whole Naira (Int). All computed amounts are rounded to the nearest Naira.
 
 generator client {
+  // Driver adapters are GA in Prisma 6.19: the Cloudflare Workers build passes @prisma/adapter-pg
+  // (through Hyperdrive) to this same client, see src/lib/db.ts. No preview flag is needed.
   provider      = "prisma-client-js"
   binaryTargets = ["native", "linux-musl-openssl-3.0.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // App traffic. On Neon this is the pooled (-pooler) endpoint.
+  url       = env("DATABASE_URL")
+  // Prisma Migrate, `migrate diff` and introspection use a direct (non-pooled) connection: PgBouncer
+  // transaction mode breaks session state and advisory locks. Locally and in CI both point at the
+  // same database.
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 // ───────────────────────────── Identity ─────────────────────────────

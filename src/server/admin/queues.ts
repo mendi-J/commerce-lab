@@ -1,3 +1,4 @@
+import "server-only";
 import { prisma } from "@/lib/db";
 
 /** Audit entries for one entity, newest first, with the actor's name. */

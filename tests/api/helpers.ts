@@ -20,7 +20,10 @@ export class Client {
   }
 
   async raw(method: string, path: string, init: { body?: BodyInit; headers?: Record<string, string> } = {}) {
-    const headers: Record<string, string> = { "x-forwarded-for": this.ip, ...init.headers };
+    // Synthetic per-client IP so IP-based rate limits stay isolated between tests. The app trusts
+    // cf-connecting-ip first (set by Cloudflare's edge in production, passed through by the local
+    // Workers preview) and x-forwarded-for elsewhere, so both carry the same value.
+    const headers: Record<string, string> = { "cf-connecting-ip": this.ip, "x-forwarded-for": this.ip, ...init.headers };
     if (this.origin) headers.origin = this.origin;
     if (this.cookies.size) headers.cookie = this.cookieHeader;
     const res = await fetch(BASE + path, { method, headers, body: init.body, redirect: "manual" });
@@ -95,8 +98,8 @@ export async function newCustomer(tag: string) {
 }
 
 /** Picks an in-stock product priced in a range, with enough units for the test. */
-export async function pickProduct(c: Client, opts: { minStock?: number; maxPrice?: number } = {}) {
-  const r = await c.get(`/api/v1/products?inStock=true&sort=price_asc&pageSize=40${opts.maxPrice ? `&maxPrice=${opts.maxPrice}` : ""}`);
+export async function pickProduct(c: Client, opts: { minStock?: number; minPrice?: number; maxPrice?: number } = {}) {
+  const r = await c.get(`/api/v1/products?inStock=true&sort=price_asc&pageSize=40${opts.minPrice ? `&minPrice=${opts.minPrice}` : ""}${opts.maxPrice ? `&maxPrice=${opts.maxPrice}` : ""}`);
   const pool = r.data.items.filter((x: any) => (x.stock?.available ?? 0) >= (opts.minStock ?? 10));
   if (!pool.length) throw new Error("no suitable product");
   return pool[Math.floor(Math.random() * pool.length)];

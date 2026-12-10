@@ -1,3 +1,4 @@
+import "server-only";
 import { NextResponse } from "next/server";
 import type { RouteContext } from "@/lib/api";
 import { env } from "@/lib/env";

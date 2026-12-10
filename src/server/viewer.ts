@@ -1,3 +1,4 @@
+import "server-only";
 import { cookies } from "next/headers";
 import { getCurrentUser } from "@/lib/auth/session";
 import { CART_COOKIE, cartCount } from "./cart";

@@ -26,6 +26,7 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://commercelab:commercelab@db:5432/commercelab?schema=public
+      DATABASE_URL_UNPOOLED: postgresql://commercelab:commercelab@db:5432/commercelab?schema=public
       APP_URL: http://localhost:3300
       SESSION_SECRET: change-me-local-docker-secret-at-least-32-chars
       NODE_ENV: production

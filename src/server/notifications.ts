@@ -1,3 +1,5 @@
+import "server-only";
+import { runInBackground } from "@/lib/background";
 import { prisma, type Tx } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { notFound } from "@/lib/errors";
@@ -82,12 +84,14 @@ export async function notify(input: NotifyInput, tx: Tx = prisma) {
   }
   if (prefs.email) {
     const link = input.link ? `\n\nView: ${process.env.APP_URL ?? ""}${input.link}` : "";
-    sendEmail({
-      to: user.email,
-      subject: input.title,
-      body: `Hi ${user.firstName},\n\n${input.body}${link}\n\n— CommerceLab`,
-      template: `notification.${input.type.toLowerCase()}`,
-    }).catch(() => {});
+    runInBackground(
+      sendEmail({
+        to: user.email,
+        subject: input.title,
+        body: `Hi ${user.firstName},\n\n${input.body}${link}\n\n— CommerceLab`,
+        template: `notification.${input.type.toLowerCase()}`,
+      }),
+    );
   }
 }
 

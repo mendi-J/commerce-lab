@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { requireCustomer } from "@/lib/auth/guards";
 import { getSetting } from "@/lib/settings";
-import { prisma } from "@/lib/db";
-import { listAddresses, NIGERIAN_STATES } from "@/server/account";
+import { getUserPhone, listAddresses, NIGERIAN_STATES } from "@/server/account";
 import { toClient, walletBalance } from "@/server/customer-views";
 import { CheckoutSteps } from "@/components/checkout/steps";
 import type { Address, DeliveryOption } from "@/components/checkout/types";
@@ -12,11 +11,11 @@ export const metadata: Metadata = { title: "Checkout" };
 
 export default async function CheckoutPage() {
   const user = await requireCustomer("/checkout");
-  const [addresses, delivery, balance, profile] = await Promise.all([
+  const [addresses, delivery, balance, phone] = await Promise.all([
     listAddresses(user.id),
     getSetting("delivery"),
     walletBalance(user.id),
-    prisma.user.findUnique({ where: { id: user.id }, select: { phone: true } }),
+    getUserPhone(user.id),
   ]);
   const options: DeliveryOption[] = (["STANDARD", "EXPRESS", "PICKUP"] as const).filter((k) => delivery[k].enabled).map((k) => ({ method: k, ...delivery[k] }));
   return (
@@ -29,7 +28,7 @@ export default async function CheckoutPage() {
         freeDeliveryThreshold={delivery.freeDeliveryThreshold}
         states={[...NIGERIAN_STATES]}
         walletBalance={balance}
-        defaultRecipient={{ recipientName: `${user.firstName} ${user.lastName}`, phone: profile?.phone ?? "" }}
+        defaultRecipient={{ recipientName: `${user.firstName} ${user.lastName}`, phone: phone ?? "" }}
       />
     </div>
   );

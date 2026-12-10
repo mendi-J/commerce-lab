@@ -1,3 +1,4 @@
+import "server-only";
 import type { Payment, PaymentMethod, PaymentStatus, Prisma } from "@prisma/client";
 import { randomInt } from "crypto";
 import { z } from "zod";
@@ -539,4 +540,9 @@ export async function getWallet(userId: string, opts: { category?: string; page:
     prisma.walletTransaction.aggregate({ where: { walletId: wallet.id, category: "PAYMENT" }, _sum: { amount: true } }),
   ]);
   return { wallet, items, total, page: opts.page, pageSize: opts.pageSize, totals: { funded: funded._sum.amount ?? 0, spent: spent._sum.amount ?? 0 } };
+}
+
+/** The customer's most recent unfinished wallet top-up, if any (so the wallet page can resume it). */
+export function findOpenWalletFunding(userId: string) {
+  return prisma.payment.findFirst({ where: { userId, purpose: "WALLET_FUNDING", status: { in: ["PENDING", "PROCESSING"] } }, orderBy: { createdAt: "desc" } });
 }
